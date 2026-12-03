@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr splash</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr" style="background: #FF4A1C">
+  <sc-if value="{{even}}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0">
+      <div class="sp-logo" style="position: absolute; left: 95px; top: 322px; width: 200px; height: 200px">
+        <svg class="logo-svg" viewBox="0 0 100 100" width="200" height="200" role="img" aria-label="Roundr">
+          <defs><mask id="spA"><rect width="100" height="100" fill="#fff"></rect><circle class="lg-bite" cx="84" cy="18" r="24" fill="#000"></circle></mask></defs>
+          <g mask="url(#spA)"><circle class="lg-ring" cx="50" cy="50" r="42" fill="none" stroke="#0E0E10" stroke-width="6"></circle><circle class="lg-fill" cx="50" cy="50" r="45" fill="#0E0E10"></circle></g>
+          <circle class="lg-dot" cx="84" cy="18" r="7" fill="#FFF1C2"></circle>
+          <g class="lg-eyes"><g class="blink"><ellipse cx="38" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse><ellipse cx="58" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse></g></g>
+        </svg>
+      </div>
+      <div class="sp-pill"></div>
+      <div style="position: absolute; left: 0; right: 0; top: 560px; display: flex; justify-content: center">
+        <div class="sp-word d" style="font-size: 46px; color: #0E0E10"><span class="w"><span style="--i: 26">roundr</span></span></div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{odd}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0">
+      <div class="sp-logo" style="position: absolute; left: 95px; top: 322px; width: 200px; height: 200px">
+        <svg class="logo-svg" viewBox="0 0 100 100" width="200" height="200" role="img" aria-label="Roundr">
+          <defs><mask id="spB"><rect width="100" height="100" fill="#fff"></rect><circle class="lg-bite" cx="84" cy="18" r="24" fill="#000"></circle></mask></defs>
+          <g mask="url(#spB)"><circle class="lg-ring" cx="50" cy="50" r="42" fill="none" stroke="#0E0E10" stroke-width="6"></circle><circle class="lg-fill" cx="50" cy="50" r="45" fill="#0E0E10"></circle></g>
+          <circle class="lg-dot" cx="84" cy="18" r="7" fill="#FFF1C2"></circle>
+          <g class="lg-eyes"><g class="blink"><ellipse cx="38" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse><ellipse cx="58" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse></g></g>
+        </svg>
+      </div>
+      <div class="sp-pill"></div>
+      <div style="position: absolute; left: 0; right: 0; top: 560px; display: flex; justify-content: center">
+        <div class="sp-word d" style="font-size: 46px; color: #0E0E10"><span class="w"><span style="--i: 26">roundr</span></span></div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 0 }; }
+  componentDidMount() {
+    if (this.props.onNav) this.to = setTimeout(() => this.props.onNav('Onboard', 'blur'), 4000);
+    else this.iv = setInterval(() => this.setState({ k: this.state.k + 1 }), 5500);
+  }
+  componentWillUnmount() { clearTimeout(this.to); clearInterval(this.iv); }
+  renderVals() { return { even: this.state.k % 2 === 0, odd: this.state.k % 2 === 1 }; }
+}
+</script>
+</body>
+</html>

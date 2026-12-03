@@ -1,0 +1,202 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 844,
+      "title": "Logo & identity"
+    },
+    {
+      "file": "Prototype.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Play the flow",
+      "is_interactive": true
+    },
+    {
+      "file": "Splash.dc.html",
+      "x": 0,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "01 Splash"
+    },
+    {
+      "file": "Onboard.dc.html",
+      "x": 470,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "02 Onboarding",
+      "is_interactive": true
+    },
+    {
+      "file": "Home.dc.html",
+      "x": 940,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "03 Home",
+      "is_interactive": true
+    },
+    {
+      "file": "Map.dc.html",
+      "x": 1410,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "04 Map",
+      "is_interactive": true
+    },
+    {
+      "file": "Venue.dc.html",
+      "x": 1880,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "05 Restaurant",
+      "is_interactive": true
+    },
+    {
+      "file": "Queue.dc.html",
+      "x": 2350,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "06 In line",
+      "is_interactive": true
+    },
+    {
+      "file": "Lock.dc.html",
+      "x": 2820,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "07 Lock screen"
+    },
+    {
+      "file": "Session.dc.html",
+      "x": 3290,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "08 Session",
+      "is_interactive": true
+    },
+    {
+      "file": "Menu.dc.html",
+      "x": 3760,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "09 Round",
+      "is_interactive": true
+    },
+    {
+      "file": "Dish.dc.html",
+      "x": 4230,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "10 Dish",
+      "is_interactive": true
+    },
+    {
+      "file": "Intake.dc.html",
+      "x": 4700,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "11 Intake",
+      "is_interactive": true
+    },
+    {
+      "file": "Call.dc.html",
+      "x": 5170,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "12 Call staff",
+      "is_interactive": true
+    },
+    {
+      "file": "Bill.dc.html",
+      "x": 5640,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "13 Bill",
+      "is_interactive": true
+    },
+    {
+      "file": "Done.dc.html",
+      "x": 6110,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "14 Paid",
+      "is_interactive": true
+    },
+    {
+      "file": "Floor.dc.html",
+      "x": 0,
+      "y": 2494,
+      "w": 390,
+      "h": 844,
+      "title": "R1 Floor",
+      "is_interactive": true
+    },
+    {
+      "file": "Kitchen.dc.html",
+      "x": 470,
+      "y": 2494,
+      "w": 390,
+      "h": 844,
+      "title": "R2 Kitchen"
+    },
+    {
+      "file": "Analytics.dc.html",
+      "x": 940,
+      "y": 2494,
+      "w": 390,
+      "h": 844,
+      "title": "R3 Analytics",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "diner",
+      "x": 0,
+      "y": 1050,
+      "w": 240,
+      "maxW": 6500,
+      "text": "Diner",
+      "kind": "title1"
+    },
+    {
+      "id": "resto",
+      "x": 0,
+      "y": 2244,
+      "w": 240,
+      "maxW": 1330,
+      "text": "Restaurant",
+      "kind": "title1"
+    },
+    {
+      "id": "credits",
+      "x": 1830,
+      "y": 0,
+      "w": 480,
+      "text": "Photos — Wikimedia Commons. CC0: jinsoo jang, Jo Hanshin, eommina, Andy Li, Hrixson, Choikwangmo9. CC BY 2.0: Guilhem Vellut (spicy pork bulgogi). CC BY-SA 2.0: avlxyz (bo ssam).\n\nRestaurants and their marks are fictional.",
+      "fill": "gray"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

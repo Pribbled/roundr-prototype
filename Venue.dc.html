@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr restaurant</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <div style="position: relative; height: 400px; overflow: hidden; border-radius: 0 0 38px 38px">
+    <img class="photo kb" src="./assets/3e784a34e9748952e6d78451dc6abcb9.jpg" alt="Marbled beef cooking over charcoal">
+    <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 100%)"></span>
+    <div style="position: absolute; left: 16px; right: 16px; top: 58px; display: flex; justify-content: space-between">
+      <button type="button" class="ib glass" onClick="{{back}}" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <button type="button" class="ib glass" onClick="{{save}}" aria-pressed="{{savedA}}" aria-label="Save"><svg class="{{heartCls}}" width="20" height="20" viewBox="0 0 24 24" fill="{{heart}}" stroke="{{heartS}}" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+    </div>
+    <div style="position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 12px; color: #fff">
+      <span class="brand b-uling pop" style="--i: 4; width: 54px; height: 54px; font-size: 28px; border: 3px solid #fff">u</span>
+      <h1 class="d" style="font-size: 30px; line-height: 1"><span class="w"><span style="--i: 5">Uling</span></span><br><span class="w"><span style="--i: 6">Samgyupsal</span></span></h1>
+    </div>
+  </div>
+
+  <div class="up" style="--i: 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 22px 22px 0">
+    <div><span class="n" style="font-size: 30px">8</span><span style="font-weight: 700; color: #6A6A72"> min</span></div>
+    <div><span class="n" style="font-size: 30px">3</span><span style="font-weight: 700; color: #6A6A72"> ahead</span></div>
+    <div><span class="n" style="font-size: 30px">90</span><span style="font-weight: 700; color: #6A6A72"> min</span></div>
+  </div>
+
+  <div class="up" style="--i: 7; display: flex; gap: 8px; padding: 20px 22px 0">
+    <sc-for list="{{sets}}" as="s" hint-placeholder-count="3">
+      <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}" class="press" style="flex: 1; border: 0; border-radius: 22px; padding: 10px 6px 12px; background: {{s.bg}}; color: {{s.fg}}; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: background .4s, color .4s, transform .35s cubic-bezier(.32,1.42,.5,1)">
+        <span style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: block; transform: scale({{s.sc}}); transition: transform .5s cubic-bezier(.32,1.42,.5,1)"><img class="photo" src="{{s.src}}" alt=""></span>
+        <span style="font-weight: 800; font-size: 13px">{{s.name}}</span>
+        <span class="n" style="font-size: 13px">{{s.price}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div class="up" style="--i: 8; display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 0">
+    <div style="display: flex; gap: 4px">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span class="pop" style="width: 26px; height: 26px; border-radius: 50%; background: {{d.c}}; border: 2px solid #fff; margin-left: -8px"></span></sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button type="button" class="ib" onClick="{{dec}}" aria-label="Fewer people">−</button>
+      <span class="n" style="font-size: 22px; width: 24px; text-align: center">{{pax}}</span>
+      <button type="button" class="ib" onClick="{{inc}}" aria-label="More people">+</button>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: {{mTop}}; height: {{mH}}; border-radius: {{mR}}; background: #0E0E10; color: #fff; overflow: hidden; z-index: 30; transition: top .85s cubic-bezier(.32,1.25,.5,1), height .85s cubic-bezier(.32,1.25,.5,1), border-radius .85s cubic-bezier(.32,1.25,.5,1); box-shadow: 0 30px 60px -20px rgba(14,14,16,.5)">
+    <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{join}}" style="width: 100%; height: 56px; border: 0; background: transparent; color: #fff; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; cursor: pointer">
+        <span>Join queue</span><span class="n" style="font-size: 15px">{{total}}</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{morph}}" hint-placeholder-val="{{ false }}">
+      <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+        <svg class="pop" style="--i: 3" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><defs><mask id="vm"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#FF4A1C" mask="url(#vm)"></circle><circle cx="84" cy="18" r="7" fill="#FFF1C2"></circle><ellipse class="blink" cx="38" cy="54" rx="4.5" ry="6.5" fill="#0E0E10"></ellipse><ellipse class="blink" cx="58" cy="54" rx="4.5" ry="6.5" fill="#0E0E10"></ellipse></svg>
+        <div class="n" style="font-size: 96px; line-height: 1; color: #FF4A1C; display: flex; align-items: center">B-<span class="odo"><span style="transform: translateY({{d1}}); transition-delay: .25s"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></span></span><span class="odo"><span style="transform: translateY({{d2}}); transition-delay: .4s"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></span></span></div>
+        <div class="n fade" style="--i: 8; font-size: 18px">3 ahead · 8 min</div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { set: 1, pax: 4, saved: false, morph: 0 }; }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); }
+  renderVals() {
+    const nav = this.props.onNav;
+    const S = [['Pork', 449, './assets/c0c058107b25e05ea66b7f9771971db7.jpg'], ['Mix', 549, './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg'], ['Premium', 699, './assets/3e784a34e9748952e6d78451dc6abcb9.jpg']];
+    const sets = S.map((s, i) => { const on = i === this.state.set; return { name: s[0], price: '₱' + s[1], src: s[2], on: on ? 'true' : 'false',
+      bg: on ? '#0E0E10' : '#F4F4F6', fg: on ? '#fff' : '#0E0E10', sc: on ? 1.12 : 1, pick: () => this.setState({ set: i }) }; });
+    const pax = this.state.pax, m = this.state.morph, sv = this.state.saved;
+    const C = ['#FF4A1C', '#FFF1C2', '#DDF3E4', '#E9E3FF', '#DCEBFF', '#FFE3D6', '#0E0E10', '#D9D9DF'];
+    return {
+      sets, pax, dots: Array.from({ length: pax }, (x, i) => ({ c: C[i % C.length] })),
+      total: '₱' + (S[this.state.set][1] * pax).toLocaleString('en-US'),
+      inc: () => this.setState({ pax: Math.min(8, pax + 1) }), dec: () => this.setState({ pax: Math.max(1, pax - 1) }),
+      idle: m === 0, morph: m > 0,
+      mTop: m === 0 ? '758px' : '120px', mH: m === 0 ? '56px' : '520px', mR: m === 0 ? '28px' : '40px',
+      d1: m === 2 ? '-2em' : '0em', d2: m === 2 ? '-7em' : '0em',
+      join: () => {
+        this.setState({ morph: 1 });
+        this.t1 = setTimeout(() => this.setState({ morph: 2 }), 350);
+        if (nav) this.t2 = setTimeout(() => nav('Queue', 'morph'), 2000);
+        else this.t3 = setTimeout(() => this.setState({ morph: 0 }), 4200);
+      },
+      savedA: sv ? 'true' : 'false', heart: sv ? '#FF4A1C' : 'none', heartS: sv ? '#FF4A1C' : 'currentColor', heartCls: sv ? 'squash' : '',
+      save: () => this.setState({ saved: !sv }),
+      back: () => nav && nav('back')
+    };
+  }
+}
+</script>
+</body>
+</html>

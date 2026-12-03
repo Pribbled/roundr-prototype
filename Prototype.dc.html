@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr prototype</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0E10">
+  <sc-for list="{{slots}}" as="s" hint-placeholder-count="2">
+    <div class="{{s.cls}}" style="--ct: {{s.ct}}; --cr: {{s.cr}}; --cb: {{s.cb}}; --cl: {{s.cl}}; display: {{s.display}}">
+      <sc-if value="{{s.Splash}}" hint-placeholder-val="{{ false }}"><dc-import name="Splash" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Onboard}}" hint-placeholder-val="{{ false }}"><dc-import name="Onboard" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Home}}" hint-placeholder-val="{{ false }}"><dc-import name="Home" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Map}}" hint-placeholder-val="{{ false }}"><dc-import name="Map" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Venue}}" hint-placeholder-val="{{ false }}"><dc-import name="Venue" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Queue}}" hint-placeholder-val="{{ false }}"><dc-import name="Queue" on-nav="{{nav}}" ahead="{{ahead}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Session}}" hint-placeholder-val="{{ false }}"><dc-import name="Session" on-nav="{{nav}}" left="{{left}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Menu}}" hint-placeholder-val="{{ false }}"><dc-import name="Menu" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Dish}}" hint-placeholder-val="{{ false }}"><dc-import name="Dish" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Intake}}" hint-placeholder-val="{{ false }}"><dc-import name="Intake" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Call}}" hint-placeholder-val="{{ false }}"><dc-import name="Call" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Bill}}" hint-placeholder-val="{{ false }}"><dc-import name="Bill" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Done}}" hint-placeholder-val="{{ false }}"><dc-import name="Done" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+    </div>
+  </sc-for>
+
+  <button type="button" class="island {{isl.cls}}" onClick="{{tapIsland}}" aria-label="{{isl.label}}" style="border: 0; cursor: pointer; font-family: Figtree, sans-serif">
+    <sc-if value="{{isl.qSmall}}" hint-placeholder-val="{{ false }}">
+      <span class="fade" style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+        <svg viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><defs><mask id="pq"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#FF4A1C" mask="url(#pq)"></circle><circle cx="84" cy="18" r="7" fill="#FFF1C2"></circle></svg>
+        <span style="display: flex; align-items: center; gap: 6px"><span class="n" style="font-size: 12px">B-27</span><span class="n" style="width: 20px; height: 20px; border-radius: 50%; background: #FF4A1C; color: #0E0E10; font-size: 11px; display: flex; align-items: center; justify-content: center">{{ahead}}</span></span>
+      </span>
+    </sc-if>
+    <sc-if value="{{isl.qBig}}" hint-placeholder-val="{{ false }}">
+      <span class="fade" style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+        <span style="display: flex; align-items: center; gap: 12px">
+          <svg class="squash" viewBox="0 0 100 100" width="46" height="46" aria-hidden="true"><defs><mask id="pq2"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#FF4A1C" mask="url(#pq2)"></circle><circle cx="84" cy="18" r="7" fill="#FFF1C2"></circle><ellipse class="blink" cx="38" cy="54" rx="4.5" ry="6.5" fill="#0E0E10"></ellipse><ellipse class="blink" cx="58" cy="54" rx="4.5" ry="6.5" fill="#0E0E10"></ellipse></svg>
+          <span style="text-align: left"><span style="display: block; font-size: 12px; color: #A1A1AA; font-weight: 600">Uling</span><span class="n" style="display: block; font-size: 19px">{{isl.qText}}</span></span>
+        </span>
+        <span class="n" style="font-size: 30px; color: #FF4A1C">B-27</span>
+      </span>
+    </sc-if>
+    <sc-if value="{{isl.timer}}" hint-placeholder-val="{{ false }}">
+      <span class="fade" style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="12" cy="12" r="9" fill="none" stroke="#3A3A3F" stroke-width="3"></circle><circle cx="12" cy="12" r="9" fill="none" stroke="#FF4A1C" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.5" stroke-dashoffset="{{isl.off}}" style="transition: stroke-dashoffset 1s linear"></circle></svg>
+        <span class="n" style="font-size: 13px; color: #FF4A1C">{{clock}}</span>
+      </span>
+    </sc-if>
+    <sc-if value="{{isl.timerBig}}" hint-placeholder-val="{{ false }}">
+      <span class="fade" style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+        <span style="display: flex; align-items: center; gap: 12px">
+          <svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="12" cy="12" r="9" fill="none" stroke="#3A3A3F" stroke-width="2.4"></circle><circle cx="12" cy="12" r="9" fill="none" stroke="#FF4A1C" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="56.5" stroke-dashoffset="{{isl.off}}"></circle></svg>
+          <span style="text-align: left"><span style="display: block; font-size: 12px; color: #A1A1AA; font-weight: 600">Table 12</span><span class="n" style="display: block; font-size: 19px">Round 4 soon</span></span>
+        </span>
+        <span class="n" style="font-size: 28px; color: #FF4A1C">{{clock}}</span>
+      </span>
+    </sc-if>
+    <sc-if value="{{isl.paid}}" hint-placeholder-val="{{ false }}">
+      <span class="fade" style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+        <span style="display: flex; align-items: center; gap: 12px">
+          <span class="pop" style="width: 46px; height: 46px; border-radius: 50%; background: #12A150; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" d="M5 12l5 5 9-10" style="--len: 24; stroke-dasharray: 24; --d: .2s"></path></svg></span>
+          <span class="n" style="font-size: 19px">Paid</span>
+        </span>
+        <span class="n" style="font-size: 22px">₱598.50</span>
+      </span>
+    </sc-if>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["Splash","Onboard","Home","Map","Venue","Queue","Session","Menu","Dish","Intake","Call","Bill","Done"],"default":"Splash"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const st = (p && p.start) || 'Splash';
+    this.state = { a: { s: st, cls: 'layer' }, b: { s: null, cls: 'layer' }, active: 'a', hist: [{ s: st, tr: 'blur' }],
+      mode: 'off', big: false, ahead: 3, left: 52 * 60 + 18 };
+    this.nav = this.nav.bind(this);
+  }
+  componentDidMount() { this.enter(this.state.a.s); }
+  componentWillUnmount() { clearTimeout(this.tm); clearTimeout(this.ft); clearInterval(this.qi); clearInterval(this.ci); clearTimeout(this.pt); }
+  flash(ms) { clearTimeout(this.ft); this.setState({ big: true }); if (ms) this.ft = setTimeout(() => this.setState({ big: false }), ms); }
+  enter(s) {
+    const timerS = ['Session', 'Menu', 'Dish', 'Intake', 'Call', 'Bill'];
+    clearTimeout(this.pt);
+    if (s === 'Queue') {
+      this.setState({ mode: 'queue' });
+      this.flash(1600);
+      if (!this.qi) this.qi = setInterval(() => {
+        const a = Math.max(0, this.state.ahead - 1);
+        this.setState({ ahead: a });
+        if (a === 0) { clearInterval(this.qi); this.flash(0); } else this.flash(1500);
+      }, 3600);
+    } else if (timerS.indexOf(s) >= 0) {
+      clearTimeout(this.ft);
+      this.setState({ mode: 'timer', big: false });
+      if (!this.ci) this.ci = setInterval(() => this.setState({ left: this.state.left > 0 ? this.state.left - 1 : 5400 }), 1000);
+    } else if (s === 'Done') {
+      this.setState({ mode: 'paid', big: true });
+      this.pt = setTimeout(() => this.setState({ mode: 'off', big: false }), 2600);
+    } else {
+      clearTimeout(this.ft);
+      this.setState({ mode: 'off', big: false });
+      if (s === 'Home' || s === 'Splash') { clearInterval(this.qi); this.qi = null; clearInterval(this.ci); this.ci = null; this.setState({ ahead: 3, left: 52 * 60 + 18 }); }
+    }
+  }
+  nav(to, tr, rect) {
+    if (this.tm) { clearTimeout(this.tm); this.finish(); }
+    let hist = this.state.hist.slice();
+    let t = tr || 'push';
+    const act = this.state.active, oth = act === 'a' ? 'b' : 'a';
+    if (to === 'back') {
+      if (hist.length < 2) return;
+      const top = hist.pop();
+      const prev = hist[hist.length - 1];
+      if (top.tr === 'stack' && this.state[oth].s === prev.s) {
+        const u = { active: oth, hist };
+        u[oth] = Object.assign({}, this.state[oth], { cls: 'layer t-unstack-in' });
+        u[act] = Object.assign({}, this.state[act], { cls: 'layer t-unstack-out' });
+        this.old = act; this.setState(u); this.enter(prev.s);
+        this.tm = setTimeout(() => this.finish(), 600);
+        return;
+      }
+      to = prev.s; t = top.tr === 'push' ? 'back' : 'blur';
+    } else {
+      if (to === 'Home') hist = [];
+      hist.push({ s: to, tr: t });
+    }
+    const r = rect || {};
+    const u = { active: oth, hist };
+    u[oth] = { s: to, cls: 'layer t-' + t + '-in', ct: r.t, cr: r.r, cb: r.b, cl: r.l };
+    u[act] = Object.assign({}, this.state[act], { cls: 'layer t-' + t + '-out' });
+    this.old = act;
+    this.setState(u);
+    this.enter(to);
+    if (t !== 'stack') this.tm = setTimeout(() => this.finish(), 780);
+    else this.old = null;
+  }
+  finish() {
+    this.tm = null;
+    const o = this.old; if (!o) return;
+    const u = {}; u[o] = { s: null, cls: 'layer' };
+    this.old = null; this.setState(u);
+  }
+  renderVals() {
+    const names = ['Splash', 'Onboard', 'Home', 'Map', 'Venue', 'Queue', 'Session', 'Menu', 'Dish', 'Intake', 'Call', 'Bill', 'Done'];
+    const mk = (sl) => {
+      const o = { cls: sl.cls, ct: sl.ct || '30%', cr: sl.cr || '5%', cb: sl.cb || '40%', cl: sl.cl || '5%', display: sl.s ? 'block' : 'none' };
+      names.forEach((n) => { o[n] = sl.s === n; });
+      return o;
+    };
+    const m = this.state.mode, big = this.state.big, L = this.state.left;
+    const pad = (x) => String(x).padStart(2, '0');
+    const isl = {
+      cls: m === 'off' ? 'off' : big ? 'x' : '',
+      qSmall: m === 'queue' && !big, qBig: m === 'queue' && big,
+      qText: this.state.ahead === 0 ? 'You’re next' : this.state.ahead + ' ahead',
+      timer: m === 'timer' && !big, timerBig: m === 'timer' && big, paid: m === 'paid',
+      off: (56.5 * (1 - L / 5400)).toFixed(1),
+      label: m === 'queue' ? 'Queue B-27' : m === 'timer' ? 'Time left' : 'Roundr'
+    };
+    return {
+      slots: [mk(this.state.a), mk(this.state.b)], nav: this.nav, isl,
+      ahead: this.state.ahead, left: L, clock: pad(Math.floor(L / 60)) + ':' + pad(L % 60),
+      tapIsland: () => { if (m === 'queue' || m === 'timer') this.flash(2200); }
+    };
+  }
+}
+</script>
+</body>
+</html>

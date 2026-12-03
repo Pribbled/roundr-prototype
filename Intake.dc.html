@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr intake</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; align-items: center; gap: 12px">
+    <button type="button" class="ib" onClick="{{back}}" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+    <div style="position: relative; flex: 1; display: flex; padding: 4px; border-radius: 999px; background: #F4F4F6">
+      <span style="position: absolute; top: 4px; bottom: 4px; left: {{knobL}}; width: calc(50% - 4px); border-radius: 999px; background: #0E0E10; transition: left .55s cubic-bezier(.32,1.42,.5,1)"></span>
+      <button type="button" onClick="{{me}}" aria-pressed="{{meOn}}" style="position: relative; flex: 1; height: 38px; border: 0; background: transparent; font-weight: 800; cursor: pointer; color: {{meC}}; transition: color .3s">Me</button>
+      <button type="button" onClick="{{table}}" aria-pressed="{{tOn}}" style="position: relative; flex: 1; height: 38px; border: 0; background: transparent; font-weight: 800; cursor: pointer; color: {{tC}}; transition: color .3s">Table</button>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 22px; top: 130px">
+    <div class="d" style="font-size: 64px">{{kcal}}</div>
+    <div style="font-weight: 800; color: #6A6A72; margin-top: 4px">kcal · {{pct}}%</div>
+  </div>
+
+  <div class="pop" style="--i: 2; position: absolute; left: 70px; top: 250px; width: 250px; height: 250px">
+    <div style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#0E0E10 0deg {{a1}}deg, #FF4A1C {{a1}}deg {{a2}}deg, #12A150 {{a2}}deg {{a3}}deg, #E9E9ED {{a3}}deg 360deg); -webkit-mask: radial-gradient(circle 44px at 88% 12%, transparent 98%, #000 100%); mask: radial-gradient(circle 44px at 88% 12%, transparent 98%, #000 100%); transition: background .8s"></div>
+    <div style="position: absolute; left: 62px; top: 62px; width: 126px; height: 126px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center">
+      <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><ellipse class="blink" cx="38" cy="50" rx="6" ry="9" fill="#0E0E10"></ellipse><ellipse class="blink" cx="62" cy="50" rx="6" ry="9" fill="#0E0E10"></ellipse><path d="M38 70q12 10 24 0" fill="none" stroke="#0E0E10" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 530px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{macros}}" as="m" hint-placeholder-count="4">
+      <div class="up" style="--i: {{m.i}}; display: flex; align-items: center; gap: 12px">
+        <span style="width: 30px; font-weight: 800; font-size: 14px">{{m.k}}</span>
+        <div style="flex: 1; height: 14px; border-radius: 999px; background: #F4F4F6; overflow: hidden"><i style="display: block; height: 100%; width: {{m.w}}; border-radius: 999px; background: {{m.c}}; transition: width .9s cubic-bezier(.32,1.2,.5,1)"></i></div>
+        <span class="n" style="width: 92px; text-align: right; font-size: 13px; color: {{m.tc}}">{{m.v}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div class="up" style="--i: 8; position: absolute; left: 20px; right: 20px; bottom: 30px; height: 72px; border-radius: 999px; background: #DDF3E4; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 8px">
+    <span style="width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none"><img class="photo" src="./assets/59636cfb8761443088a603d8af171d8a.jpg" alt="Lettuce wraps"></span>
+    <span style="flex: 1; font-weight: 800; font-size: 16px">Na 91% → lettuce?</span>
+    <button type="button" class="btn" onClick="{{lettuce}}" style="height: 56px">Add</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: false, k: 0 }; }
+  componentDidMount() { this.run(); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  run() {
+    clearInterval(this.iv); const t0 = Date.now();
+    this.iv = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / 1000); this.setState({ k: 1 - Math.pow(1 - k, 3) }); if (k >= 1) clearInterval(this.iv); }, 30);
+  }
+  renderVals() {
+    const nav = this.props.onNav, T = this.state.t, k = this.state.k;
+    const kc = T ? 7120 : 1840, goal = T ? 8000 : 2000;
+    const mac = T ? [['P', 372, 480, 'g', '#0E0E10'], ['F', 566, 312, 'g', '#FF4A1C'], ['C', 160, 1000, 'g', '#12A150'], ['Na', 8.2, 9.2, 'g', '#B7791F']]
+      : [['P', 96, 120, 'g', '#0E0E10'], ['F', 148, 78, 'g', '#FF4A1C'], ['C', 38, 250, 'g', '#12A150'], ['Na', 2.1, 2.3, 'g', '#B7791F']];
+    const f = Math.min(1, kc / goal) * 360 * k;
+    const pk = 96 * 4, fk = 148 * 9, ck = 38 * 4, tot = pk + fk + ck;
+    return {
+      kcal: Math.round(kc * k).toLocaleString('en-US'), pct: Math.round(kc / goal * 100 * k),
+      a1: (f * pk / tot).toFixed(1), a2: (f * (pk + fk) / tot).toFixed(1), a3: f.toFixed(1),
+      macros: mac.map((m, i) => ({ k: m[0], v: m[1] + ' / ' + m[2] + m[3], c: m[4], i: 4 + i, w: Math.min(100, m[1] / m[2] * 100 * k).toFixed(0) + '%', tc: m[1] > m[2] ? '#B3290A' : '#0E0E10' })),
+      knobL: T ? '50%' : '4px', meOn: T ? 'false' : 'true', tOn: T ? 'true' : 'false', meC: T ? '#0E0E10' : '#fff', tC: T ? '#fff' : '#0E0E10',
+      me: () => { this.setState({ t: false }); this.run(); }, table: () => { this.setState({ t: true }); this.run(); },
+      lettuce: () => nav && nav('Menu', 'push'), back: () => nav && nav('back')
+    };
+  }
+}
+</script>
+</body>
+</html>

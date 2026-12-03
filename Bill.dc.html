@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr bill</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; justify-content: space-between; align-items: center">
+    <button type="button" class="ib" onClick="{{back}}" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+    <span class="brand b-uling" style="width: 32px; height: 32px; font-size: 16px">u</span>
+  </div>
+
+  <div style="position: absolute; left: 22px; right: 22px; top: 124px">
+    <div class="d" style="font-size: 56px">₱{{total}}</div>
+    <sc-if value="{{isEq}}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px">
+      <div class="up" style="--i: 2; display: flex; justify-content: space-between; font-weight: 700"><span>Mix set × 4</span><span class="n" style="font-size: 14px">2,196</span></div>
+      <div class="up" style="--i: 3; display: flex; justify-content: space-between; font-weight: 700"><span>Iced tea × 2</span><span class="n" style="font-size: 14px">198</span></div>
+      <div class="up" style="--i: 4; display: flex; justify-content: space-between; font-weight: 700; color: #0B6B33"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #12A150"></span>Leftovers</span><span class="n" style="font-size: 14px">0</span></div>
+    </div>
+    </sc-if>
+    <sc-if value="{{isItem}}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <div class="up" style="--i: {{r.i}}; display: flex; align-items: center; gap: 10px; height: 42px">
+          <span style="width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; background: #DCEBFF; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{r.photo}}" hint-placeholder-val="{{ true }}"><img class="photo" src="{{r.src}}" alt=""></sc-if>
+            <sc-if value="{{r.cup}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-1.5 16h-9z"></path><path d="M6.5 9h11"></path></svg></sc-if>
+          </span>
+          <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 800; font-size: 14px">{{r.name}}</span><span class="n" style="display: block; font-size: 11px; color: #6A6A72">{{r.price}}</span></span>
+          <span style="display: flex; gap: 4px">
+            <sc-for list="{{r.who}}" as="w" hint-placeholder-count="4">
+              <button type="button" onClick="{{w.tog}}" aria-pressed="{{w.on}}" aria-label="{{w.label}}" disabled="{{w.locked}}" style="width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; cursor: {{w.cur}}; background: {{w.bg}}; color: {{w.fg}}; box-shadow: {{w.ring}}; font-weight: 800; font-size: 11px; transform: scale({{w.sc}}); transition: transform .4s cubic-bezier(.32,1.42,.5,1), background .3s, color .3s">{{w.init}}</button>
+            </sc-for>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+  </div>
+
+  <div class="up" style="--i: 5; position: absolute; left: 20px; right: 20px; top: 330px; display: flex; padding: 4px; border-radius: 999px; background: #F4F4F6">
+    <span style="position: absolute; top: 4px; bottom: 4px; left: {{knobL}}; width: calc(50% - 4px); border-radius: 999px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); transition: left .55s cubic-bezier(.32,1.42,.5,1)"></span>
+    <button type="button" onClick="{{eq}}" aria-pressed="{{eqOn}}" style="position: relative; flex: 1; height: 40px; border: 0; background: transparent; font-weight: 800; cursor: pointer">Equal</button>
+    <button type="button" onClick="{{item}}" aria-pressed="{{itOn}}" style="position: relative; flex: 1; height: 40px; border: 0; background: transparent; font-weight: 800; cursor: pointer">By item</button>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 404px; display: flex; justify-content: space-between">
+    <sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+      <div class="pop" style="--i: {{p.i}}; width: 76px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <span style="position: relative; width: 64px; height: 64px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px">{{p.init}}
+          <sc-if value="{{p.ok}}" hint-placeholder-val="{{ false }}"><span class="pop" style="--i: {{p.ci}}; position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%; background: #12A150; border: 3px solid #fff; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+        </span>
+        <span class="n" style="font-size: 12px">{{p.amt}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div class="up" style="--i: 6; position: absolute; left: 20px; right: 20px; top: 530px; height: 10px; border-radius: 999px; background: #F4F4F6; display: flex; overflow: hidden; gap: 3px">
+    <sc-for list="{{segs}}" as="s" hint-placeholder-count="4"><span style="flex: 1; background: {{s.c}}; transition: background .5s {{s.d}}"></span></sc-for>
+  </div>
+
+  <sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+      <span class="n chipfly" style="--i: {{c.i}}; --dx: {{c.dx}}; --dy: {{c.dy}}; position: absolute; left: 150px; top: 150px; height: 30px; padding: 0 10px; border-radius: 999px; background: #FF4A1C; color: #0E0E10; font-size: 12px; display: flex; align-items: center; z-index: 20; pointer-events: none">{{c.amt}}</span>
+    </sc-for>
+  </sc-if>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 568px; display: flex; gap: 8px">
+    <sc-for list="{{pays}}" as="w" hint-placeholder-count="3"><button type="button" class="{{w.cls}}" onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="flex: 1; justify-content: center; height: 44px">{{w.label}}</button></sc-for>
+  </div>
+
+  <div style="position: absolute; bottom: 34px; left: {{trL}}; width: {{trW}}; height: 64px; border-radius: 999px; background: {{trBg}}; overflow: hidden; transition: width .7s cubic-bezier(.32,1.3,.5,1), left .7s cubic-bezier(.32,1.3,.5,1), background .4s">
+    <sc-if value="{{unpaid}}" hint-placeholder-val="{{ true }}">
+      <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{fillW}}; background: rgba(255,74,28,.22); border-radius: 999px"></span>
+      <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; opacity: {{lblOp}}; pointer-events: none">{{mine}} · {{via}}</span>
+      <label for="sw" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Slide to pay</label>
+      <input id="sw" class="swipe" type="range" min="0" max="100" value="{{v}}" onChange="{{slide}}">
+    </sc-if>
+    <sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
+      <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Paid" role="img"><path class="draw" d="M5 12l5 5 9-10" style="--len: 24; stroke-dasharray: 24; --d: .4s"></path></svg></span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 0, pay: 0, v: 0, paid: false, k: 0, as: { t1: [0], t2: [1, 2] } }; }
+  componentDidMount() { const t0 = Date.now(); this.iv = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / 900); this.setState({ k: 1 - Math.pow(1 - k, 3) }); if (k >= 1) clearInterval(this.iv); }, 30); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tm); }
+  renderVals() {
+    const nav = this.props.onNav, mode = this.state.mode, paid = this.state.paid, v = this.state.v;
+    const as = this.state.as;
+    const share = [549, 549, 549, 549];
+    ['t1', 't2'].forEach((t) => { const g = as[t]; if (g.length) g.forEach((p) => { share[p] += 99 / g.length; }); else share.forEach((x, p) => { share[p] += 99 / 4; }); });
+    const A = mode === 0 ? [598.5, 598.5, 598.5, 598.5] : share.map((x) => Math.round(x * 100) / 100);
+    const INIT = ['You', 'K', 'P', 'R'];
+    const NAMES = ['You', 'Kaye', 'Paolo', 'Rina'];
+    const FILL = ['#0E0E10', '#FFF1C2', '#DDF3E4', '#E9E3FF'];
+    const FG = ['#fff', '#0E0E10', '#0E0E10', '#0E0E10'];
+    const mkWho = (key, locked) => [0, 1, 2, 3].map((p) => {
+      const on = locked || as[key].indexOf(p) >= 0;
+      return { init: INIT[p], on: on ? 'true' : 'false', locked: !!locked, cur: locked ? 'default' : 'pointer',
+        label: NAMES[p] + (on ? ' shares this' : ' does not share this'),
+        bg: on ? FILL[p] : '#F4F4F6', fg: on ? FG[p] : '#8A8A92', sc: on ? 1 : .86,
+        ring: on && !locked ? 'inset 0 0 0 2px #0E0E10' : 'none',
+        tog: () => { if (locked) return; const g = as[key].slice(); const ix = g.indexOf(p); if (ix >= 0) g.splice(ix, 1); else g.push(p); this.setState({ as: Object.assign({}, as, { [key]: g }) }); } };
+    });
+    const rows = [
+      { name: 'Mix set', price: '₱549 each', src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', photo: true, cup: false, who: mkWho('set', true), i: 2 },
+      { name: 'Iced tea', price: '₱99', src: '', photo: false, cup: true, who: mkWho('t1', false), i: 3 },
+      { name: 'Iced tea', price: '₱99', src: '', photo: false, cup: true, who: mkWho('t2', false), i: 4 }
+    ];
+    const fmt = (n) => '₱' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    const P = [['You', '#0E0E10', '#fff'], ['K', '#FFF1C2', '#0E0E10'], ['P', '#DDF3E4', '#0E0E10'], ['R', '#E9E3FF', '#0E0E10']];
+    const preOk = [false, true, false, false];
+    const people = P.map((p, i) => ({ init: p[0], bg: p[1], fg: p[2], amt: fmt(A[i]), i: 6 + i, ok: preOk[i] || paid, ci: paid ? 10 + i * 3 : 0 }));
+    const cx = [38, 129, 221, 312];
+    const chips = A.map((a, i) => ({ amt: fmt(a), i, dx: (cx[i] - 150 - 20) + 'px', dy: (404 + 30 - 150) + 'px' }));
+    const via = ['GCash', 'Maya', 'Card'][this.state.pay];
+    return {
+      total: Math.round(2394 * this.state.k).toLocaleString('en-US'),
+      rows, isEq: mode === 0, isItem: mode === 1,
+      knobL: mode === 0 ? '4px' : '50%', eqOn: mode === 0 ? 'true' : 'false', itOn: mode === 1 ? 'true' : 'false',
+      eq: () => this.setState({ mode: 0 }), item: () => this.setState({ mode: 1 }),
+      people, chips,
+      segs: [0, 1, 2, 3].map((i) => ({ c: paid || preOk[i] ? '#12A150' : '#E9E9ED', d: (0.5 + i * .1) + 's' })),
+      pays: ['GCash', 'Maya', 'Card'].map((l, i) => ({ label: l, cls: i === this.state.pay ? 'pill on' : 'pill', on: i === this.state.pay ? 'true' : 'false', pick: () => this.setState({ pay: i }) })),
+      unpaid: !paid, paid, v, via, mine: fmt(A[0]),
+      fillW: 'calc(64px + (100% - 64px) * ' + (v / 100) + ')', lblOp: Math.max(.15, 1 - v / 60),
+      trW: paid ? '64px' : '350px', trL: paid ? '163px' : '20px', trBg: paid ? '#12A150' : '#0E0E10',
+      slide: (e) => { const x = +e.target.value; if (paid) return; if (x >= 95) { this.setState({ v: 100, paid: true }); this.tm = setTimeout(() => nav && nav('Done', 'blur'), 2100); } else this.setState({ v: x }); },
+      back: () => nav && nav('back')
+    };
+  }
+}
+</script>
+</body>
+</html>

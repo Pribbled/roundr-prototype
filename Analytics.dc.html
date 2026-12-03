@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr analytics</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; padding: 4px; border-radius: 999px; background: #F4F4F6">
+    <span style="position: absolute; top: 4px; bottom: 4px; left: {{knobL}}; width: calc(33.33% - 2.67px); border-radius: 999px; background: #0E0E10; transition: left .55s cubic-bezier(.32,1.42,.5,1)"></span>
+    <sc-for list="{{ranges}}" as="r" hint-placeholder-count="3"><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="position: relative; flex: 1; height: 40px; border: 0; background: transparent; font-weight: 800; cursor: pointer; color: {{r.c}}; transition: color .3s">{{r.label}}</button></sc-for>
+  </div>
+
+  <div style="position: absolute; left: 22px; right: 22px; top: 130px; display: flex; align-items: flex-end; justify-content: space-between">
+    <div class="d" style="font-size: 54px">₱{{rev}}k</div>
+    <span class="n" style="height: 32px; padding: 0 12px; border-radius: 999px; background: #DDF3E4; color: #0B6B33; font-size: 13px; display: flex; align-items: center; margin-bottom: 8px">+9%</span>
+  </div>
+  <div style="position: absolute; left: 22px; top: 196px; font-weight: 800; color: #6A6A72">{{covers}} covers</div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 236px; height: 190px; display: flex; align-items: flex-end; justify-content: space-between">
+    <sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+      <button type="button" onClick="{{b.pick}}" aria-label="{{b.aria}}" style="position: relative; width: 40px; height: 100%; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px">
+        <sc-if value="{{b.on}}" hint-placeholder-val="{{ false }}"><span class="n pop" style="position: absolute; top: {{b.tipY}}; background: #0E0E10; color: #fff; font-size: 11px; padding: 4px 7px; border-radius: 999px; white-space: nowrap">{{b.v}}</span></sc-if>
+        <span class="growy" style="--i: {{b.i}}; width: 40px; height: {{b.h}}; border-radius: 999px; background: {{b.c}}; transition: height .7s cubic-bezier(.32,1.3,.5,1), background .3s"></span>
+        <span style="font-size: 12px; font-weight: 800; color: #6A6A72">{{b.d}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 456px; height: 170px">
+    <sc-for list="{{dishes}}" as="d" hint-placeholder-count="4">
+      <div class="pop" style="--i: {{d.i}}; position: absolute; left: {{d.x}}; top: {{d.y}}; width: {{d.s}}; height: {{d.s}}">
+        <span style="display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; box-shadow: 0 12px 24px -12px rgba(0,0,0,.4)"><img class="photo" src="{{d.src}}" alt="{{d.name}}"></span>
+        <span class="n" style="position: absolute; right: -4px; bottom: -4px; height: 28px; padding: 0 9px; border-radius: 999px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); font-size: 12px; display: flex; align-items: center">{{d.p}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div class="up" style="--i: 9; position: absolute; left: 20px; right: 20px; bottom: 30px; height: 72px; border-radius: 999px; background: #DDF3E4; display: flex; align-items: center; gap: 14px; padding: 0 22px">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B6B33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"></path></svg>
+    <span class="n" style="font-size: 22px; color: #0B6B33">{{waste}} kg</span>
+    <span style="font-weight: 800; color: #0B6B33">not wasted</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: 1, pick: 5, k: 0 }; }
+  componentDidMount() { this.run(); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  run() { clearInterval(this.iv); const t0 = Date.now(); this.iv = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / 900); this.setState({ k: 1 - Math.pow(1 - k, 3) }); if (k >= 1) clearInterval(this.iv); }, 30); }
+  renderVals() {
+    const r = this.state.r, k = this.state.k, mult = [1 / 7, 1, 4.3][r];
+    const V = [[32, 38, 41, 47, 68, 74, 52], [210, 230, 260, 240, 330, 350, 300], [900, 1100, 1250, 1400, 1300, 1500, 1350]][r];
+    const D = [['5p', '6p', '7p', '8p', '9p', '10p', '11p'], ['M', 'T', 'W', 'T', 'F', 'S', 'S'], ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7']][r];
+    const mx = Math.max.apply(null, V);
+    const bars = V.map((v, i) => { const on = i === this.state.pick, h = Math.round(v / mx * 140);
+      return { v: v + '', d: D[i], i, h: h + 'px', on, c: on ? '#FF4A1C' : '#E9E9ED', tipY: (150 - h - 30) + 'px', aria: D[i] + ', ' + v + ' covers', pick: () => this.setState({ pick: i }) }; });
+    const dishes = [
+      { name: 'Samgyup', src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', p: '38%', s: '150px', x: '0px', y: '10px', i: 5 },
+      { name: 'Woo beef', src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', p: '24%', s: '110px', x: '150px', y: '0px', i: 6 },
+      { name: 'Spicy pork', src: './assets/2a779c209478a86814ff508a40c871b7.jpg', p: '16%', s: '84px', x: '262px', y: '30px', i: 7 },
+      { name: 'Wraps', src: './assets/59636cfb8761443088a603d8af171d8a.jpg', p: '12%', s: '64px', x: '176px', y: '112px', i: 8 }
+    ];
+    return {
+      ranges: ['Day', 'Week', 'Month'].map((l, i) => ({ label: l, on: i === r ? 'true' : 'false', c: i === r ? '#fff' : '#0E0E10', pick: () => { this.setState({ r: i }); this.run(); } })),
+      knobL: 'calc(4px + ' + r + ' * (33.33% - 2.67px))',
+      rev: Math.round(171 * mult * k), covers: Math.round(312 * mult * k).toLocaleString('en-US'), waste: (18.4 * mult * k).toFixed(1),
+      bars, dishes
+    };
+  }
+}
+</script>
+</body>
+</html>

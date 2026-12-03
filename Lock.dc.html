@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr lock screen live activity</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr" style="background: #0E0E10; color: #fff">
+  <img src="./assets/3e784a34e9748952e6d78451dc6abcb9.jpg" alt="" style="position: absolute; inset: -40px; width: 470px; height: 924px; object-fit: cover; filter: blur(22px) brightness(.5) saturate(1.3)">
+
+  <div class="island {{iCls}}">
+    <sc-if value="{{small}}" hint-placeholder-val="{{ true }}">
+      <span class="fade" style="display: flex; align-items: center; justify-content: space-between; width: 100%"><svg viewBox="0 0 100 100" width="20" height="20" aria-hidden="true"><defs><mask id="lk1"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#FF4A1C" mask="url(#lk1)"></circle></svg><span style="display: flex; align-items: center; gap: 6px"><span class="n" style="font-size: 12px">{{ahead}} ahead</span><span class="live"></span></span></span>
+    </sc-if>
+    <sc-if value="{{big}}" hint-placeholder-val="{{ false }}">
+      <span class="fade" style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+        <span style="display: flex; align-items: center; gap: 12px"><svg class="squash" viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><defs><mask id="lk2"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#FF4A1C" mask="url(#lk2)"></circle><circle cx="84" cy="18" r="7" fill="#FFF1C2"></circle></svg><span class="n" style="font-size: 18px">{{bigText}}</span></span>
+        <span class="n" style="font-size: 28px; color: #FF4A1C">B-27</span>
+      </span>
+    </sc-if>
+  </div>
+
+  <div style="position: relative; text-align: center; padding-top: 120px">
+    <div style="font-weight: 700; font-size: 17px; opacity: .85">Wed 3 Dec</div>
+    <div class="n" style="font-size: 92px; line-height: 1; margin-top: 4px">7:03</div>
+  </div>
+
+  <div class="up" style="--i: 3; position: absolute; left: 12px; right: 12px; top: 330px; border-radius: 30px; background: rgba(20,20,22,.72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); padding: 16px 18px 18px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="display: flex; align-items: center; gap: 10px"><span class="brand b-uling" style="width: 34px; height: 34px; font-size: 18px; border: 2px solid #3A3A3F">u</span><span class="n" style="font-size: 26px; color: #FF4A1C">B-27</span></span>
+      <span class="n" style="font-size: 26px"><span class="odo"><span style="transform: translateY({{etaY}})"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></span></span><span style="font-size: 14px; opacity: .7"> min</span></span>
+    </div>
+    <div style="position: relative; height: 38px; margin-top: 16px">
+      <span style="position: absolute; left: 0; right: 0; top: 17px; height: 4px; border-radius: 4px; background: #3A3A3F"></span>
+      <span style="position: absolute; left: 0; top: 17px; height: 4px; border-radius: 4px; background: #FF4A1C; width: {{fill}}; transition: width 1s cubic-bezier(.32,1.2,.5,1)"></span>
+      <span style="position: absolute; top: 3px; left: {{fill}}; transform: translateX(-16px); transition: left 1s cubic-bezier(.32,1.2,.5,1)">
+        <svg viewBox="0 0 100 100" width="32" height="32" aria-hidden="true"><defs><mask id="lk3"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#FF4A1C" mask="url(#lk3)"></circle><ellipse class="blink" cx="38" cy="54" rx="5" ry="7" fill="#0E0E10"></ellipse><ellipse class="blink" cx="58" cy="54" rx="5" ry="7" fill="#0E0E10"></ellipse></svg>
+      </span>
+    </div>
+  </div>
+
+  <sc-if value="{{notif}}" hint-placeholder-val="{{ false }}">
+    <div class="up" style="position: absolute; left: 12px; right: 12px; top: 468px; border-radius: 24px; background: rgba(255,255,255,.16); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); padding: 12px 14px; display: flex; gap: 12px; align-items: center">
+      <span style="width: 38px; height: 38px; border-radius: 10px; background: #FF4A1C; display: flex; align-items: center; justify-content: center; flex: none"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><defs><mask id="lk4"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#0E0E10" mask="url(#lk4)"></circle></svg></span>
+      <div style="flex: 1"><div style="font-weight: 800; font-size: 15px">You're next</div><div style="font-size: 14px; opacity: .8">Uling · Table 12</div></div>
+      <span style="font-size: 12px; opacity: .6">now</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 0, big: false }; }
+  componentDidMount() {
+    this.iv = setInterval(() => {
+      const t = (this.state.t + 1) % 5;
+      this.setState({ t, big: true });
+      clearTimeout(this.ft); this.ft = setTimeout(() => this.setState({ big: false }), 1600);
+    }, 3200);
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.ft); }
+  renderVals() {
+    const ahead = Math.max(0, 3 - this.state.t);
+    const big = this.state.big;
+    return {
+      ahead, iCls: big ? 'x' : '', big, small: !big,
+      bigText: ahead === 0 ? 'You’re next' : ahead + ' ahead',
+      etaY: (-[1, 3, 6, 8][ahead]) + 'em', fill: ((3 - ahead) / 3 * 100) + '%', notif: ahead === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

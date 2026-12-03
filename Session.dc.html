@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr session</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <sc-if value="{{own}}" hint-placeholder-val="{{ false }}">
+    <div class="island"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="12" cy="12" r="9" fill="none" stroke="#3A3A3F" stroke-width="3"></circle><circle cx="12" cy="12" r="9" fill="none" stroke="#FF4A1C" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.5" stroke-dashoffset="{{smallOff}}"></circle></svg><span class="n" style="font-size: 13px; color: #FF4A1C">{{clock}}</span></div>
+  </sc-if>
+  <div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; justify-content: space-between; align-items: center">
+    <span style="display: flex; align-items: center; gap: 8px; font-weight: 800"><span class="brand b-uling" style="width: 28px; height: 28px; font-size: 16px">u</span>T12</span>
+    <button type="button" class="pill" onClick="{{intake}}"><span class="n" style="font-size: 13px">1,840</span> kcal</button>
+  </div>
+
+  <div class="pop" style="--i: 1; position: absolute; left: 35px; top: 140px; width: 320px; height: 320px">
+    <div style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#0E0E10 {{deg}}deg, #E9E9ED 0deg); -webkit-mask: radial-gradient(circle 56px at 88% 12%, transparent 98%, #000 100%); mask: radial-gradient(circle 56px at 88% 12%, transparent 98%, #000 100%); transition: background 1s linear"></div>
+    <div style="position: absolute; left: 50px; top: 50px; width: 220px; height: 220px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center">
+      <span class="n" style="font-size: 58px; line-height: 1">{{clock}}</span>
+      <span style="font-weight: 700; color: #6A6A72; margin-top: 6px">of 90</span>
+    </div>
+    <span style="position: absolute; left: 268px; top: 25px; width: 26px; height: 26px; border-radius: 50%; background: #FF4A1C; animation: breathe 1.8s ease-in-out infinite"></span>
+  </div>
+
+  <div class="up" style="--i: 3; position: absolute; left: 20px; right: 20px; top: 492px; height: 64px; border-radius: 999px; background: #F4F4F6; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 22px">
+    <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{lockPct}}; background: #FFE3D6; transition: width 1s linear"></span>
+    <span style="position: relative; display: flex; align-items: center; gap: 10px; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Round 4</span>
+    <span class="n" style="position: relative; font-size: 20px">{{lock}}</span>
+  </div>
+
+  <div class="up" style="--i: 4; position: absolute; left: 20px; right: 20px; top: 580px; display: flex; justify-content: space-between">
+    <sc-for list="{{rounds}}" as="r" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <span style="position: relative; width: 70px; height: 70px; border-radius: 50%; overflow: hidden; background: #F4F4F6; outline: {{r.ring}}; outline-offset: 3px; display: flex; align-items: center; justify-content: center">
+          <sc-if value="{{r.has}}" hint-placeholder-val="{{ true }}"><img class="photo" src="{{r.src}}" alt="" style="opacity: {{r.op}}"></sc-if>
+          <sc-if value="{{r.locked}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6A6A72" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>
+        </span>
+        <span class="n" style="font-size: 12px">{{r.label}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 34px; display: flex; gap: 10px">
+    <button type="button" class="btn" onClick="{{order}}" style="flex: 1">Order</button>
+    <button type="button" class="ib" onClick="{{call}}" aria-label="Call staff" style="width: 56px; height: 56px; background: #FF4A1C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg></button>
+    <button type="button" class="ib" onClick="{{pay}}" aria-label="Bill" style="width: 56px; height: 56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"left":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { left: 52 * 60 + 18, lock: 222 }; }
+  componentDidMount() {
+    this.iv = setInterval(() => this.setState({ left: this.state.left > 0 ? this.state.left - 1 : 5400, lock: this.state.lock > 0 ? this.state.lock - 1 : 300 }), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const nav = this.props.onNav;
+    const go = (s, tr) => () => nav && nav(s, tr);
+    const L = (this.props.left !== undefined && this.props.left !== null) ? this.props.left : this.state.left;
+    const pad = (x) => String(x).padStart(2, '0');
+    const f = L / 5400;
+    return {
+      own: !nav, clock: pad(Math.floor(L / 60)) + ':' + pad(L % 60), deg: (360 * f).toFixed(1), smallOff: (56.5 * (1 - f)).toFixed(1),
+      lock: Math.floor(this.state.lock / 60) + ':' + pad(this.state.lock % 60), lockPct: (100 - this.state.lock / 300 * 100).toFixed(1) + '%',
+      rounds: [
+        { label: 'R1', src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', has: true, locked: false, op: .45, ring: '0' },
+        { label: 'R2', src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', has: true, locked: false, op: .45, ring: '0' },
+        { label: 'R3', src: './assets/3e784a34e9748952e6d78451dc6abcb9.jpg', has: true, locked: false, op: 1, ring: '2px solid #FF4A1C' },
+        { label: 'R4', src: '', has: false, locked: true, op: 1, ring: '2px dashed #D9D9DF' }
+      ],
+      intake: go('Intake', 'push'), order: go('Menu', 'push'), call: go('Call', 'stack'), pay: go('Bill', 'push')
+    };
+  }
+}
+</script>
+</body>
+</html>

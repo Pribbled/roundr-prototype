@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr order a round</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; justify-content: space-between; align-items: center">
+    <button type="button" class="ib" onClick="{{back}}" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+    <div style="display: flex; gap: 5px" aria-label="{{paceLabel}}" role="img">
+      <sc-for list="{{pace}}" as="p" hint-placeholder-count="5"><span class="{{p.cls}}" style="width: 16px; height: 16px; border-radius: 50%; background: {{p.c}}; transition: background .4s, transform .5s cubic-bezier(.32,1.42,.5,1); transform: scale({{p.s}})"></span></sc-for>
+    </div>
+  </div>
+  <h1 class="d" style="position: absolute; left: 20px; top: 112px; font-size: 36px"><span class="w"><span style="--i: 1">Round</span></span> <span class="w"><span style="--i: 2; color: #FF4A1C">4</span></span></h1>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 168px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{items}}" as="m" hint-placeholder-count="6">
+      <div class="pop" style="--i: {{m.i}}; position: relative; height: 172px; border-radius: 28px; background: {{m.bg}}">
+        <button type="button" onClick="{{m.add}}" aria-label="Add {{m.name}}" class="press" style="position: absolute; left: 50%; top: 12px; width: 108px; height: 108px; margin-left: -54px; border-radius: 50%; overflow: hidden; border: 0; padding: 0; box-shadow: 0 14px 24px -12px rgba(0,0,0,.45)"><img class="photo" src="{{m.src}}" alt="{{m.name}}"></button>
+        <button type="button" onClick="{{m.open}}" aria-label="Details for {{m.name}}" style="position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.8); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-7 7M4 20l7-7"></path></svg></button>
+        <sc-if value="{{m.some}}" hint-placeholder-val="{{ false }}">
+          <span class="pop" style="position: absolute; right: 8px; top: 8px; height: 36px; border-radius: 999px; background: #0E0E10; color: #fff; display: flex; align-items: center; padding: 0 12px 0 0; z-index: 2">
+            <button type="button" onClick="{{m.dec}}" aria-label="Remove one {{m.name}}" style="width: 36px; height: 36px; border: 0; background: transparent; color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center">−</button>
+            <sc-if value="{{m.qa}}" hint-placeholder-val="{{ true }}"><span class="n pop" style="font-size: 13px">{{m.q}}</span></sc-if>
+            <sc-if value="{{m.qb}}" hint-placeholder-val="{{ false }}"><span class="n pop" style="font-size: 13px">{{m.q}}</span></sc-if>
+          </span>
+        </sc-if>
+        <div style="position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; justify-content: space-between; align-items: baseline">
+          <span style="font-weight: 800; font-size: 14px">{{m.name}}</span>
+          <span class="n" style="font-size: 11px; color: #3C3C43">{{m.kcal}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{flyA}}" hint-placeholder-val="{{ false }}"><div class="arcx" style="position: absolute; left: {{fx}}; top: {{fy}}; --ax: {{ax}}; z-index: 40; pointer-events: none"><div class="arcy" style="--ay: {{ay}}"><img src="{{fsrc}}" alt="" style="width: 108px; height: 108px; border-radius: 50%; object-fit: cover; display: block"></div></div></sc-if>
+  <sc-if value="{{flyB}}" hint-placeholder-val="{{ false }}"><div class="arcx" style="position: absolute; left: {{fx}}; top: {{fy}}; --ax: {{ax}}; z-index: 40; pointer-events: none"><div class="arcy" style="--ay: {{ay}}"><img src="{{fsrc}}" alt="" style="width: 108px; height: 108px; border-radius: 50%; object-fit: cover; display: block"></div></div></sc-if>
+
+  <sc-if value="{{review}}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="fade" onClick="{{closeReview}}" aria-label="Close tray" style="position: absolute; inset: 0; border: 0; background: rgba(14,14,16,.35); z-index: 25; cursor: pointer"></button>
+    <div class="up" style="position: absolute; left: 14px; right: 14px; bottom: 104px; border-radius: 34px; background: #fff; padding: 10px 10px 12px; z-index: 26; box-shadow: 0 30px 60px -20px rgba(14,14,16,.5)">
+      <sc-for list="{{inTray}}" as="t" hint-placeholder-count="3">
+        <div class="up" style="--i: {{t.i}}; display: flex; align-items: center; gap: 12px; padding: 6px">
+          <span style="width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex: none"><img class="photo" src="{{t.src}}" alt=""></span>
+          <span style="flex: 1; font-weight: 800; font-size: 15px">{{t.name}}</span>
+          <span style="display: flex; align-items: center; height: 44px; border-radius: 999px; background: #F4F4F6">
+            <button type="button" onClick="{{t.dec}}" aria-label="{{t.decLabel}}" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center">
+              <sc-if value="{{t.last}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B3290A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></sc-if>
+              <sc-if value="{{t.notLast}}" hint-placeholder-val="{{ true }}">−</sc-if>
+            </button>
+            <span class="n" style="width: 18px; text-align: center; font-size: 14px">{{t.q}}</span>
+            <button type="button" onClick="{{t.inc}}" aria-label="Add one {{t.name}}" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer">+</button>
+          </span>
+        </div>
+      </sc-for>
+      <sc-if value="{{trayEmpty}}" hint-placeholder-val="{{ false }}"><div class="fade" style="padding: 18px; text-align: center; font-weight: 800; color: #6A6A72">Empty</div></sc-if>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; left: {{trayL}}; bottom: 30px; width: {{trayW}}; height: 64px; border-radius: 999px; background: {{trayBg}}; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 10px; overflow: hidden; z-index: 30; transition: width .7s cubic-bezier(.32,1.3,.5,1), left .7s cubic-bezier(.32,1.3,.5,1), background .4s; box-shadow: 0 24px 48px -18px rgba(14,14,16,.5)">
+    <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{toggleReview}}" aria-label="Review tray" aria-expanded="{{reviewA}}" style="position: absolute; left: 0; top: 0; bottom: 0; width: 230px; border: 0; background: transparent; cursor: pointer; z-index: 1"></button>
+      <sc-if value="{{even}}" hint-placeholder-val="{{ true }}"><div class="squash" style="display: flex; animation-delay: .62s"><sc-for list="{{stack}}" as="s" hint-placeholder-count="3"><span style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 3px solid #0E0E10; margin-left: {{s.ml}}"><img class="photo" src="{{s.src}}" alt=""></span></sc-for></div></sc-if>
+      <sc-if value="{{odd}}" hint-placeholder-val="{{ false }}"><div class="squash" style="display: flex; animation-delay: .62s"><sc-for list="{{stack}}" as="s" hint-placeholder-count="3"><span style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 3px solid #0E0E10; margin-left: {{s.ml}}"><img class="photo" src="{{s.src}}" alt=""></span></sc-for></div></sc-if>
+      <span class="n" style="font-size: 15px; margin-left: 10px; flex: 1; display: flex; align-items: center; gap: 6px">{{count}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{chev}}); transition: transform .45s cubic-bezier(.32,1.42,.5,1)"><path d="M6 15l6-6 6 6"></path></svg></span>
+      <button type="button" onClick="{{send}}" style="position: relative; z-index: 2; height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #FF4A1C; color: #0E0E10; font-weight: 800; font-size: 16px; cursor: pointer">Send</button>
+    </sc-if>
+    <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+      <span style="width: 100%; display: flex; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Sent" role="img"><path class="draw" d="M5 12l5 5 9-10" style="--len: 24; stroke-dasharray: 24; --d: .45s"></path></svg></span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: [2, 1, 0, 0, 1, 0], n: 0, last: 0, sent: false, review: false, d: 0 }; }
+  componentWillUnmount() { clearTimeout(this.tm); clearTimeout(this.tm2); }
+  renderVals() {
+    const nav = this.props.onNav;
+    const M = [
+      ['Samgyup', 780, './assets/c0c058107b25e05ea66b7f9771971db7.jpg', '#FFE3D6', true],
+      ['Woo beef', 640, './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', '#FFF1C2', true],
+      ['Spicy pork', 520, './assets/2a779c209478a86814ff508a40c871b7.jpg', '#FFE3D6', true],
+      ['Bulgogi', 480, './assets/0bbc52db76372e0ae7cd66300a1668b7.jpg', '#E9E3FF', true],
+      ['Wraps', 210, './assets/59636cfb8761443088a603d8af171d8a.jpg', '#DDF3E4', false],
+      ['Pancake', 290, './assets/012a7415ddeea75252fd36a80fc605d9.jpg', '#DCEBFF', false]
+    ];
+    const q = this.state.q, n = this.state.n;
+    let plates = 0, count = 0; const stackSrc = [];
+    M.forEach((m, i) => { if (m[4]) plates += q[i]; count += q[i]; for (let k = 0; k < q[i]; k++) stackSrc.push(m[2]); });
+    const items = M.map((m, i) => {
+      const c = i % 2, r = Math.floor(i / 2);
+      return { name: m[0], kcal: m[1] + ' kcal', src: m[2], bg: m[3], q: q[i], some: q[i] > 0, i: 2 + i,
+        qa: (q[i] + this.state.d) % 2 === 0, qb: (q[i] + this.state.d) % 2 === 1,
+        add: () => { const nq = q.slice(); nq[i]++; this.setState({ q: nq, n: n + 1, last: i }); },
+        dec: () => { const nq = q.slice(); nq[i] = Math.max(0, nq[i] - 1); this.setState({ q: nq, d: this.state.d + 1 }); },
+        open: () => nav && nav('Dish', 'zoom', { t: (168 + r * 184) / 8.44 + '%', b: (844 - 168 - r * 184 - 172) / 8.44 + '%', l: (20 + c * 181) / 3.9 + '%', r: (390 - 20 - c * 181 - 169) / 3.9 + '%' }) };
+    });
+    const li = this.state.last, lc = li % 2, lr = Math.floor(li / 2);
+    const fxN = 20 + lc * 181 + 30, fyN = 168 + lr * 184 + 12;
+    const over = plates > 4;
+    const pace = [0, 1, 2, 3, 4].map((k) => ({ c: k < plates ? (k >= 4 ? '#FF4A1C' : '#0E0E10') : '#E9E9ED', s: k < plates ? 1 : .8, cls: over && k === 4 ? 'wiggle' : '' }));
+    const sent = this.state.sent, rv = this.state.review && !sent;
+    const inTray = [];
+    M.forEach((m, i) => { if (q[i] > 0) inTray.push({ name: m[0], src: m[2], q: q[i], i: inTray.length, last: q[i] === 1, notLast: q[i] > 1,
+      decLabel: q[i] === 1 ? 'Remove ' + m[0] : 'Remove one ' + m[0],
+      inc: () => { const nq = q.slice(); nq[i]++; this.setState({ q: nq }); },
+      dec: () => { const nq = q.slice(); nq[i] = Math.max(0, nq[i] - 1); this.setState({ q: nq, d: this.state.d + 1 }); } }); });
+    return {
+      review: rv, reviewA: rv ? 'true' : 'false', inTray, trayEmpty: inTray.length === 0, chev: rv ? '180deg' : '0deg',
+      toggleReview: () => this.setState({ review: !this.state.review }), closeReview: () => this.setState({ review: false }),
+      items, pace, paceLabel: plates + ' of 4 plates',
+      flyA: n > 0 && n % 2 === 1 && !sent, flyB: n > 0 && n % 2 === 0 && !sent, fsrc: M[li][2],
+      fx: fxN + 'px', fy: fyN + 'px', ax: (20 - fxN) + 'px', ay: (780 - fyN - 30) + 'px',
+      stack: stackSrc.slice(-3).map((s, k) => ({ src: s, ml: k === 0 ? '0' : '-16px' })),
+      count: count + ' plates', even: n % 2 === 0, odd: n % 2 === 1,
+      open: !sent, sent, trayW: sent ? '64px' : '350px', trayL: sent ? '163px' : '20px', trayBg: sent ? '#12A150' : '#0E0E10',
+      send: () => { if (count === 0) return; this.setState({ sent: true, review: false }); this.tm = setTimeout(() => { if (nav) nav('back'); else this.tm2 = setTimeout(() => this.setState({ sent: false }), 600); }, 1500); },
+      back: () => nav && nav('back')
+    };
+  }
+}
+</script>
+</body>
+</html>

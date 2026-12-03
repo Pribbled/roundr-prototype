@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr onboarding</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr" style="background: {{bg}}; transition: background .7s cubic-bezier(.22,1,.36,1)">
+  <div style="position: absolute; left: 24px; right: 24px; top: 60px; display: flex; gap: 6px; z-index: 5">
+    <sc-for list="{{segs}}" as="g" hint-placeholder-count="3">
+      <span style="flex: 1; height: 4px; border-radius: 4px; background: rgba(14,14,16,.12); overflow: hidden"><i style="display: block; height: 100%; width: {{g.w}}; background: #0E0E10; transition: width .7s cubic-bezier(.22,1,.36,1)"></i></span>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; top: 0; left: 0; height: 844px; width: 1170px; display: flex; transform: translateX({{tx}}); transition: transform .8s cubic-bezier(.32,1.2,.5,1)">
+    <div style="width: 390px; height: 844px; position: relative; flex: none">
+      <div style="position: absolute; left: 0; right: 0; top: 130px; height: 380px; display: flex; align-items: center; justify-content: center">
+        <div style="position: relative; width: 250px; height: 300px">
+          <div style="position: absolute; inset: 0; border-radius: 30px; background: #fff; box-shadow: 0 24px 48px -18px rgba(14,14,16,.3); transform: rotate({{f1}}) translate({{f1x}}); transition: transform .9s cubic-bezier(.32,1.42,.5,1) .1s; display: flex; align-items: center; justify-content: center"><span class="n" style="font-size: 48px; color: #D9D9DF">B-25</span></div>
+          <div style="position: absolute; inset: 0; border-radius: 30px; background: #fff; box-shadow: 0 24px 48px -18px rgba(14,14,16,.3); transform: rotate({{f2}}) translate({{f2x}}); transition: transform .9s cubic-bezier(.32,1.42,.5,1) .2s; display: flex; align-items: center; justify-content: center"><span class="n" style="font-size: 48px; color: #A1A1AA">B-26</span></div>
+          <div style="position: absolute; inset: 0; border-radius: 30px; background: #0E0E10; color: #fff; box-shadow: 0 24px 48px -18px rgba(14,14,16,.4); transform: rotate({{f3}}); transition: transform .9s cubic-bezier(.32,1.42,.5,1) .3s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+            <span class="n" style="font-size: 62px; color: #FF4A1C">B-27</span>
+            <span class="n" style="font-size: 20px">8 min</span>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}"><h1 class="d" style="position: absolute; left: 24px; right: 24px; top: 560px; font-size: 52px"><span class="w"><span style="--i: 2">Skip</span></span> <span class="w"><span style="--i: 3">the</span></span><br><span class="w"><span style="--i: 4">line.</span></span></h1></sc-if>
+    </div>
+
+    <div style="width: 390px; height: 844px; position: relative; flex: none">
+      <div style="position: absolute; left: 0; right: 0; top: 130px; height: 380px; display: flex; align-items: center; justify-content: center">
+        <div style="position: relative; width: 300px; height: 300px">
+          <div class="spin" style="position: absolute; inset: 0">
+            <span style="position: absolute; left: 95px; top: -10px; width: 110px; height: 110px; border-radius: 50%; overflow: hidden; border: 6px solid #fff; box-shadow: 0 16px 30px -12px rgba(0,0,0,.35)"><img class="photo" src="./assets/c0c058107b25e05ea66b7f9771971db7.jpg" alt=""></span>
+            <span style="position: absolute; left: -6px; top: 170px; width: 110px; height: 110px; border-radius: 50%; overflow: hidden; border: 6px solid #fff; box-shadow: 0 16px 30px -12px rgba(0,0,0,.35)"><img class="photo" src="./assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg" alt=""></span>
+            <span style="position: absolute; left: 196px; top: 170px; width: 110px; height: 110px; border-radius: 50%; overflow: hidden; border: 6px solid #fff; box-shadow: 0 16px 30px -12px rgba(0,0,0,.35)"><img class="photo" src="./assets/59636cfb8761443088a603d8af171d8a.jpg" alt=""></span>
+          </div>
+          <div style="position: absolute; left: 90px; top: 90px; width: 120px; height: 120px; border-radius: 50%; background: #0E0E10; display: flex; align-items: center; justify-content: center">
+            <svg viewBox="0 0 100 100" width="120" height="120" aria-hidden="true" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="#3A3A3F" stroke-width="5"></circle><circle cx="50" cy="50" r="44" fill="none" stroke="#FF4A1C" stroke-width="5" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="{{ringOff}}" style="transition: stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .3s"></circle></svg>
+            <span class="n" style="font-size: 26px; color: #fff">R4</span>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}"><h1 class="d" style="position: absolute; left: 24px; right: 24px; top: 560px; font-size: 52px"><span class="w"><span style="--i: 2">Eat</span></span> <span class="w"><span style="--i: 3">in</span></span><br><span class="w"><span style="--i: 4">rounds.</span></span></h1></sc-if>
+    </div>
+
+    <div style="width: 390px; height: 844px; position: relative; flex: none">
+      <div style="position: absolute; left: 0; right: 0; top: 130px; height: 380px; display: flex; align-items: center; justify-content: center">
+        <div style="position: relative; width: 300px; height: 300px">
+          <div style="position: absolute; left: 50px; top: 96px; width: 200px; height: 108px; border-radius: 28px; background: #0E0E10; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 48px -18px rgba(14,14,16,.4)"><span class="n" style="font-size: 34px">₱2,394</span></div>
+          <sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+            <div style="position: absolute; left: {{p.x}}; top: {{p.y}}; transition: all .9s cubic-bezier(.32,1.42,.5,1) {{p.d}}; transform: scale({{p.sc}}); display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <span style="width: 58px; height: 58px; border-radius: 50%; background: {{p.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; border: 4px solid #fff">{{p.i}}</span>
+              <span class="n" style="font-size: 12px; background: #fff; padding: 4px 8px; border-radius: 999px">₱598</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}"><h1 class="d" style="position: absolute; left: 24px; right: 24px; top: 560px; font-size: 52px"><span class="w"><span style="--i: 2">Split.</span></span><br><span class="w"><span style="--i: 3">Pay.</span></span> <span class="w"><span style="--i: 4">Done.</span></span></h1></sc-if>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 44px; display: flex; justify-content: space-between; align-items: center">
+    <button type="button" onClick="{{skip}}" style="border: 0; background: transparent; font-weight: 700; font-size: 16px; min-height: 44px; cursor: pointer; opacity: {{skipOp}}; transition: opacity .4s">Skip</button>
+    <button type="button" onClick="{{next}}" aria-label="{{nextLabel}}" style="height: 64px; width: {{nextW}}; border-radius: 999px; border: 0; background: #0E0E10; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: width .7s cubic-bezier(.32,1.42,.5,1); overflow: hidden; font-weight: 700; font-size: 17px">
+      <sc-if value="{{last}}" hint-placeholder-val="{{ false }}"><span class="fade">Start</span></sc-if>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 0 }; }
+  renderVals() {
+    const s = this.state.s, nav = this.props.onNav;
+    const done = () => nav && nav('Home', 'zoom', { t: '90%', b: '3%', l: '70%', r: '6%' });
+    const P = [['M', '#FF4A1C', 18, 30], ['K', '#FFF1C2', 222, 30], ['P', '#DDF3E4', 18, 210], ['R', '#E9E3FF', 222, 210]];
+    return {
+      bg: ['#FFE3D6', '#DDF3E4', '#FFF1C2'][s],
+      tx: (-s * 390) + 'px',
+      segs: [0, 1, 2].map((i) => ({ w: i <= s ? '100%' : '0%' })),
+      s0: s === 0, s1: s === 1, s2: s === 2, last: s === 2,
+      f1: s === 0 ? '-12deg' : '0deg', f1x: s === 0 ? '-38px, 10px' : '0, 0', f2: s === 0 ? '7deg' : '0deg', f2x: s === 0 ? '34px, -6px' : '0, 0', f3: s === 0 ? '-2deg' : '0deg',
+      ringOff: s === 1 ? 70 : 276,
+      people: P.map((p, i) => ({ i: p[0], bg: p[1], x: (s === 2 ? p[2] : 121) + 'px', y: (s === 2 ? p[3] : 120) + 'px', sc: s === 2 ? 1 : 0.3, d: (i * 0.08) + 's' })),
+      nextW: s === 2 ? '200px' : '64px', nextLabel: s === 2 ? 'Start' : 'Next', skipOp: s === 2 ? 0 : 1,
+      next: () => (s < 2 ? this.setState({ s: s + 1 }) : done()),
+      skip: done
+    };
+  }
+}
+</script>
+</body>
+</html>
