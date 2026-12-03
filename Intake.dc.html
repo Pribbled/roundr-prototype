@@ -18,7 +18,6 @@ body{margin:0}
 </helmet>
 <div class="r3 scr">
   <div style="position: absolute; left: 20px; right: 20px; top: 62px; display: flex; align-items: center; gap: 12px">
-    <button type="button" class="ib" onClick="{{back}}" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
     <div style="position: relative; flex: 1; display: flex; padding: 4px; border-radius: 999px; background: #F4F4F6">
       <span style="position: absolute; top: 4px; bottom: 4px; left: {{knobL}}; width: calc(50% - 4px); border-radius: 999px; background: #0E0E10; transition: left .55s cubic-bezier(.32,1.42,.5,1)"></span>
       <button type="button" onClick="{{me}}" aria-pressed="{{meOn}}" style="position: relative; flex: 1; height: 38px; border: 0; background: transparent; font-weight: 800; cursor: pointer; color: {{meC}}; transition: color .3s">Me</button>
@@ -38,7 +37,7 @@ body{margin:0}
     </div>
   </div>
 
-  <div style="position: absolute; left: 20px; right: 20px; top: 530px; display: flex; flex-direction: column; gap: 10px">
+  <div style="position: absolute; left: 20px; right: 20px; top: 548px; display: flex; flex-direction: column; gap: 18px">
     <sc-for list="{{macros}}" as="m" hint-placeholder-count="4">
       <div class="up" style="--i: {{m.i}}; display: flex; align-items: center; gap: 12px">
         <span style="width: 30px; font-weight: 800; font-size: 14px">{{m.k}}</span>
@@ -48,37 +47,45 @@ body{margin:0}
     </sc-for>
   </div>
 
-  <div class="up" style="--i: 8; position: absolute; left: 20px; right: 20px; bottom: 30px; height: 72px; border-radius: 999px; background: #DDF3E4; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 8px">
-    <span style="width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none"><img class="photo" src="./assets/59636cfb8761443088a603d8af171d8a.jpg" alt="Lettuce wraps"></span>
-    <span style="flex: 1; line-height: 1.2"><span style="display: block; font-weight: 800; font-size: 16px">Add lettuce?</span><span style="display: block; font-weight: 700; font-size: 13px; color: #0B6B33; margin-top: 2px">28 mg sodium per 100 g</span></span>
-    <button type="button" class="btn" onClick="{{lettuce}}" style="height: 56px">Add</button>
-  </div>
+  <nav aria-label="Main" style="position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); height: 64px; width: 260px; border-radius: 999px; background: rgba(14,14,16,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; padding: 6px; z-index: 20">
+    <span style="position: absolute; top: 6px; left: 6px; width: 62px; height: 52px; border-radius: 999px; background: #FF4A1C; transform: translateX({{tabX}}); transition: transform .55s cubic-bezier(.32,1.42,.5,1)"></span>
+    <button type="button" aria-label="Home" onClick="{{t0}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c0}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"></path></svg></button>
+    <button type="button" aria-label="Map" onClick="{{t1}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c1}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path></svg></button>
+    <button type="button" aria-label="Health" onClick="{{t2}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c2}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 8 8h-8z"></path></svg></button>
+    <button type="button" aria-label="Profile" onClick="{{t3}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c3}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></button>
+  </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"goal":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { t: false, k: 0 }; }
+  constructor(p) { super(p); this.state = { t: false, k: 0, tab: 2 }; }
   componentDidMount() { this.run(); }
-  componentWillUnmount() { clearInterval(this.iv); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tm); }
   run() {
     clearInterval(this.iv); const t0 = Date.now();
     this.iv = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / 1000); this.setState({ k: 1 - Math.pow(1 - k, 3) }); if (k >= 1) clearInterval(this.iv); }, 30);
   }
   renderVals() {
     const nav = this.props.onNav, T = this.state.t, k = this.state.k;
-    const kc = T ? 7120 : 1840, goal = T ? 8000 : 2000;
+    // The daily goal comes from the profile.
+    const mine = this.props.goal || 2000, g = (x) => Math.round(x * mine / 2000);
+    const kc = T ? 7120 : 1840, goal = T ? 8000 : mine;
     const mac = T ? [['P', 372, 480, 'g', '#0E0E10'], ['F', 566, 312, 'g', '#FF4A1C'], ['C', 160, 1000, 'g', '#12A150'], ['Na', 8.2, 9.2, 'g', '#B7791F']]
-      : [['P', 96, 120, 'g', '#0E0E10'], ['F', 148, 78, 'g', '#FF4A1C'], ['C', 38, 250, 'g', '#12A150'], ['Na', 2.1, 2.3, 'g', '#B7791F']];
+      : [['P', 96, g(120), 'g', '#0E0E10'], ['F', 148, g(78), 'g', '#FF4A1C'], ['C', 38, g(250), 'g', '#12A150'], ['Na', 2.1, 2.3, 'g', '#B7791F']];
     const f = Math.min(1, kc / goal) * 360 * k;
     const pk = 96 * 4, fk = 148 * 9, ck = 38 * 4, tot = pk + fk + ck;
-    return {
+    const tab = this.state.tab, tabs = { tabX: (tab * 62) + 'px' };
+    ['Home', 'Map', 'Intake', 'Profile'].forEach((s, i) => {
+      tabs['c' + i] = i === tab ? '#0E0E10' : '#fff';
+      tabs['t' + i] = () => { clearTimeout(this.tm); this.setState({ tab: i }); if (nav && i !== 2) this.tm = setTimeout(() => nav(s, 'blur'), 260); };
+    });
+    return Object.assign({
       kcal: Math.round(kc * k).toLocaleString('en-US'), pct: Math.round(kc / goal * 100 * k),
       a1: (f * pk / tot).toFixed(1), a2: (f * (pk + fk) / tot).toFixed(1), a3: f.toFixed(1),
       macros: mac.map((m, i) => ({ k: m[0], v: m[1] + ' / ' + m[2] + m[3], c: m[4], i: 4 + i, w: Math.min(100, m[1] / m[2] * 100 * k).toFixed(0) + '%', tc: m[1] > m[2] ? '#B3290A' : '#0E0E10' })),
       knobL: T ? '50%' : '4px', meOn: T ? 'false' : 'true', tOn: T ? 'true' : 'false', meC: T ? '#0E0E10' : '#fff', tC: T ? '#fff' : '#0E0E10',
-      me: () => { this.setState({ t: false }); this.run(); }, table: () => { this.setState({ t: true }); this.run(); },
-      lettuce: () => nav && nav('Menu', 'push'), back: () => nav && nav('back')
-    };
+      me: () => { this.setState({ t: false }); this.run(); }, table: () => { this.setState({ t: true }); this.run(); }
+    }, tabs);
   }
 }
 </script>

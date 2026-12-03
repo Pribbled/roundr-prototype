@@ -85,7 +85,7 @@ class Component extends DCLogic {
       t0: () => this.setState({ tab: 0 }),
       t1: () => { this.setState({ tab: 1 }); if (nav) setTimeout(() => nav('Map', 'blur'), 260); },
       t2: () => { this.setState({ tab: 2 }); if (nav) setTimeout(() => nav('Intake', 'blur'), 260); },
-      t3: () => this.setState({ tab: 3 })
+      t3: () => { this.setState({ tab: 3 }); if (nav) setTimeout(() => nav('Profile', 'blur'), 260); }
     }, tabs);
   }
 }

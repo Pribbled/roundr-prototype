@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr profile</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <div style="position: absolute; left: 22px; right: 22px; top: 62px; display: flex; justify-content: space-between; align-items: flex-start">
+    <span class="pop" style="position: relative; width: 92px; height: 92px">
+      <svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><defs><mask id="pfm"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="{{color}}" mask="url(#pfm)" style="transition: fill .4s"></circle><circle cx="84" cy="18" r="7" fill="#FF4A1C"></circle></svg>
+      <sc-if value="{{user}}" hint-placeholder-val="{{ true }}"><span class="d" style="position: absolute; inset: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-size: 32px">{{initial}}</span></sc-if>
+      <sc-if value="{{guest}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true" style="position: absolute; inset: 0"><ellipse class="blink" cx="38" cy="54" rx="4.5" ry="6.5" fill="#0E0E10"></ellipse><ellipse class="blink" cx="58" cy="54" rx="4.5" ry="6.5" fill="#0E0E10"></ellipse></svg></sc-if>
+    </span>
+    <sc-if value="{{user}}" hint-placeholder-val="{{ true }}"><button type="button" class="ib" onClick="{{edit}}" aria-label="Edit profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg></button></sc-if>
+  </div>
+  <h1 class="d" style="position: absolute; left: 22px; right: 22px; top: 170px; font-size: {{nameFs}}; line-height: 44px; height: 46px; white-space: nowrap"><span class="w"><span style="--i: 1">{{name}}</span></span></h1>
+  <div class="fade" style="--i: 3; position: absolute; left: 22px; right: 22px; top: 218px; font-weight: 600; color: #6A6A72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sub}}</div>
+
+  <sc-if value="{{user}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 20px; right: 20px; top: 256px; display: flex; gap: 10px">
+    <div class="pop" style="--i: 2; flex: 1; height: 92px; border-radius: 28px; background: #FFE3D6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span class="n" style="font-size: 22px">{{nVisits}}</span><span style="font-weight: 700; font-size: 13px; color: #3C3C43">Visits</span></div>
+    <div class="pop" style="--i: 3; flex: 1; height: 92px; border-radius: 28px; background: #DDF3E4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span class="n" style="font-size: 22px">{{nRounds}}</span><span style="font-weight: 700; font-size: 13px; color: #3C3C43">Rounds</span></div>
+    <div class="pop" style="--i: 4; flex: 1; height: 92px; border-radius: 28px; background: #E9E3FF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><span class="n" style="font-size: 22px">{{spent}}</span><span style="font-weight: 700; font-size: 13px; color: #3C3C43">Spent</span></div>
+  </div></sc-if>
+  <sc-if value="{{guest}}" hint-placeholder-val="{{ false }}"><div class="up" style="--i: 2; position: absolute; left: 20px; right: 20px; top: 274px; display: flex; gap: 10px">
+    <button type="button" class="btn" onClick="{{signup}}" style="flex: 1">Sign up</button>
+    <button type="button" class="btn soft" onClick="{{login}}" style="flex: 1">Log in</button>
+  </div></sc-if>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 366px; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" class="up press" onClick="{{openVisits}}" aria-label="Past visits, {{visitsV}}" style="--i: 5; width: 100%; height: 62px; border: 0; border-radius: 999px; background: #F4F4F6; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 10px; text-align: left; font-weight: 800; font-size: 16px"><span style="width: 42px; height: 42px; border-radius: 50%; background: #fff; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span style="flex: 1">Past visits</span><span class="n" style="font-size: 13px; color: #3C3C43">{{visitsV}}</span></button>
+    <button type="button" class="up press" onClick="{{openGoal}}" aria-label="Daily goal, {{goalV}}" style="--i: 6; width: 100%; height: 62px; border: 0; border-radius: 999px; background: #F4F4F6; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 10px; text-align: left; font-weight: 800; font-size: 16px"><span style="width: 42px; height: 42px; border-radius: 50%; background: #fff; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 8 8h-8z"></path></svg></span><span style="flex: 1">Daily goal</span><span class="n" style="font-size: 13px; color: #3C3C43">{{goalV}}</span></button>
+    <button type="button" class="up press" onClick="{{openPay}}" aria-label="Payment, {{payV}}" style="--i: 7; width: 100%; height: 62px; border: 0; border-radius: 999px; background: #F4F4F6; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 10px; text-align: left; font-weight: 800; font-size: 16px"><span style="width: 42px; height: 42px; border-radius: 50%; background: #fff; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 11h18"></path></svg></span><span style="flex: 1">Payment</span><span class="n" style="font-size: 13px; color: #3C3C43">{{payV}}</span></button>
+    <button type="button" role="switch" class="up" onClick="{{flip}}" aria-checked="{{alOn}}" aria-label="Queue alerts" style="--i: 8; width: 100%; height: 62px; border: 0; border-radius: 999px; background: #F4F4F6; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 10px; text-align: left; font-weight: 800; font-size: 16px; cursor: pointer"><span style="width: 42px; height: 42px; border-radius: 50%; background: #fff; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4z"></path><path d="M10 21h4"></path></svg></span><span style="flex: 1">Queue alerts</span><span style="position: relative; width: 56px; height: 32px; border-radius: 999px; background: {{swBg}}; transition: background .3s; flex: none; margin-right: -6px"><span style="position: absolute; top: 3px; left: {{swL}}; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); transition: left .4s cubic-bezier(.32,1.42,.5,1)"></span></span></button>
+    <sc-if value="{{user}}" hint-placeholder-val="{{ true }}"><button type="button" class="up press" onClick="{{openOut}}" style="--i: 9; height: 52px; border: 0; background: transparent; color: #B3290A; font-weight: 800; font-size: 16px">Log out</button></sc-if>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); height: 64px; width: 260px; border-radius: 999px; background: rgba(14,14,16,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; padding: 6px; z-index: 20">
+    <span style="position: absolute; top: 6px; left: 6px; width: 62px; height: 52px; border-radius: 999px; background: #FF4A1C; transform: translateX({{tabX}}); transition: transform .55s cubic-bezier(.32,1.42,.5,1)"></span>
+    <button type="button" aria-label="Home" onClick="{{t0}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c0}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"></path></svg></button>
+    <button type="button" aria-label="Map" onClick="{{t1}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c1}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path></svg></button>
+    <button type="button" aria-label="Health" onClick="{{t2}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c2}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 8 8h-8z"></path></svg></button>
+    <button type="button" aria-label="Profile" onClick="{{t3}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c3}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></button>
+  </nav>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="fade" onClick="{{close}}" aria-label="Close" style="position: absolute; inset: 0; border: 0; background: rgba(14,14,16,.35); z-index: 25; cursor: pointer"></button>
+    <div class="up" role="dialog" aria-label="{{title}}" style="position: absolute; left: 14px; right: 14px; bottom: 34px; border-radius: 34px; background: #fff; padding: 22px 18px 18px; z-index: 26; box-shadow: 0 30px 60px -20px rgba(14,14,16,.5); display: flex; flex-direction: column; gap: 14px">
+      <div class="d" style="font-size: 24px">{{title}}</div>
+      <sc-if value="{{isVisits}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; scrollbar-width: none">
+          <sc-for list="{{visits}}" as="v" hint-placeholder-count="3"><div style="flex: none; height: 64px; border-radius: 999px; background: #F4F4F6; display: flex; align-items: center; gap: 12px; padding: 0 20px 0 10px"><span class="brand {{v.brand}}" style="width: 44px; height: 44px; font-size: {{v.fs}}">{{v.t}}</span><span style="flex: 1; min-width: 0; line-height: 1.25"><span style="display: block; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.name}}</span><span class="sm">{{v.when}}</span></span><span class="n" style="font-size: 14px">{{v.amount}}</span></div></sc-for>
+          <sc-if value="{{noVisits}}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 0; text-align: center; font-weight: 800; color: #6A6A72">No visits yet</div></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{isGoal}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0"><button type="button" class="press" onClick="{{goalDec}}" aria-label="Lower goal" style="width: 56px; height: 56px; border: 0; border-radius: 50%; background: #F4F4F6; font-size: 22px; font-weight: 700; cursor: pointer; padding: 0">−</button><span style="text-align: center"><span class="d" style="display: block; font-size: 44px">{{goalN}}</span><span style="display: block; font-weight: 800; color: #6A6A72; margin-top: 6px">kcal a day</span></span><button type="button" class="press" onClick="{{goalInc}}" aria-label="Higher goal" style="width: 56px; height: 56px; border: 0; border-radius: 50%; background: #F4F4F6; font-size: 22px; font-weight: 700; cursor: pointer; padding: 0">+</button></div>
+      </sc-if>
+      <sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 8px"><sc-for list="{{pays}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="flex: 1; height: 56px; justify-content: center; font-size: 16px; font-weight: 800">{{p.label}}</button></sc-for></div>
+      </sc-if>
+      <sc-if value="{{isEdit}}" hint-placeholder-val="{{ false }}">
+        <label style="display: block"><span class="sm" style="display: block; margin: 0 0 6px 4px">Name</span><input type="text" value="{{dName}}" onChange="{{dSet}}" maxlength="16" placeholder="Name" autocomplete="off" style="width: 100%; height: 50px; border: 0; border-radius: 999px; background: #F4F4F6; padding: 0 20px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10"></label>
+        <div style="display: flex; justify-content: space-between; padding: 3px"><sc-for list="{{colors}}" as="c" hint-placeholder-count="5"><button type="button" class="press" onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.label}}" style="width: 52px; height: 52px; border: 0; border-radius: 50%; background: {{c.c}}; box-shadow: {{c.ring}}; padding: 0"></button></sc-for></div>
+      </sc-if>
+      <button type="button" class="btn" onClick="{{main}}" style="width: 100%">{{mainText}}</button>
+      <sc-if value="{{isOut}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn soft" onClick="{{close}}" style="width: 100%">Cancel</button></sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"me":{"editor":null},"onMe":{"editor":null},"onLogout":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    // Sample account, used only when this screen is opened on its own.
+    this.state = { tab: 3, sheet: '', dName: '', dColor: '', me: { name: 'Mika', email: 'mika@example.com', color: '#FFF1C2', goal: 2000, pay: 0, alerts: true, visits: [
+      { name: 'Uling Samgyupsal', when: 'Nov 28', amount: 598.5, rounds: 4, brand: 'b-uling', t: 'u', fs: '24px' },
+      { name: 'Pakpak Wings', when: 'Nov 15', amount: 449, rounds: 3, brand: 'b-pakpak', t: 'pk', fs: '14px' },
+      { name: 'Sabaw Hotpot', when: 'Nov 2', amount: 699, rounds: 4, brand: 'b-sabaw', t: 'S', fs: '22px' }] } };
+  }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  renderVals() {
+    const nav = this.props.onNav, S = this.state, me = this.props.me || S.me;
+    const put = (o) => this.props.onMe ? this.props.onMe(o) : this.setState({ me: Object.assign({}, me, o) });
+    const open = (sheet) => () => this.setState({ sheet, dName: me.name, dColor: me.color });
+    const close = () => this.setState({ sheet: '' });
+    const user = !!me.email, V = me.visits, k = S.sheet, PAY = ['GCash', 'Maya', 'Card'];
+    const peso = (x, d) => '₱' + x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const C = [['Orange', '#FF4A1C'], ['Butter', '#FFF1C2'], ['Mint', '#DDF3E4'], ['Lilac', '#E9E3FF'], ['Sky', '#DCEBFF']];
+    const tab = this.state.tab, tabs = { tabX: (tab * 62) + 'px' };
+    ['Home', 'Map', 'Intake', 'Profile'].forEach((s, i) => {
+      tabs['c' + i] = i === tab ? '#0E0E10' : '#fff';
+      tabs['t' + i] = () => { clearTimeout(this.tm); this.setState({ tab: i }); if (nav && i !== 3) this.tm = setTimeout(() => nav(s, 'blur'), 260); };
+    });
+    return Object.assign({
+      user, guest: !user, color: me.color, initial: (me.name[0] || '').toUpperCase(), name: user ? me.name : 'Guest', sub: user ? me.email : 'Save your visits with an account',
+      nameFs: me.name.length > 12 ? '24px' : me.name.length > 8 ? '32px' : '44px',
+      nVisits: V.length, nRounds: V.reduce((s, v) => s + v.rounds, 0), spent: peso(V.reduce((s, v) => s + v.amount, 0), 0),
+      visitsV: V.length, goalV: me.goal.toLocaleString('en-US') + ' kcal', payV: PAY[me.pay],
+      openVisits: open('visits'), openGoal: open('goal'), openPay: open('pay'), openOut: open('out'), edit: open('edit'),
+      flip: () => put({ alerts: !me.alerts }), alOn: me.alerts ? 'true' : 'false', swBg: me.alerts ? '#12A150' : '#C9C9D1', swL: me.alerts ? '27px' : '3px',
+      signup: () => nav && nav('Signup', 'blur'), login: () => nav && nav('Login', 'blur'),
+      open: !!k, close, title: { visits: 'Past visits', goal: 'Daily goal', pay: 'Payment', edit: 'Edit profile', out: 'Log out?' }[k] || '',
+      isVisits: k === 'visits', isGoal: k === 'goal', isPay: k === 'pay', isEdit: k === 'edit', isOut: k === 'out',
+      visits: V.map((v) => Object.assign({}, v, { amount: peso(v.amount, 2) })), noVisits: V.length === 0,
+      goalN: me.goal.toLocaleString('en-US'), goalDec: () => put({ goal: Math.max(1200, me.goal - 100) }), goalInc: () => put({ goal: Math.min(4000, me.goal + 100) }),
+      pays: PAY.map((label, i) => ({ label, cls: i === me.pay ? 'pill on' : 'pill', on: i === me.pay ? 'true' : 'false', pick: () => put({ pay: i }) })),
+      dName: S.dName, dSet: (e) => this.setState({ dName: e.target.value }),
+      colors: C.map((c) => ({ label: c[0], c: c[1], on: c[1] === S.dColor ? 'true' : 'false', ring: c[1] === S.dColor ? '0 0 0 3px #fff, 0 0 0 6px #0E0E10' : 'none', pick: () => this.setState({ dColor: c[1] }) })),
+      mainText: k === 'edit' ? 'Save' : k === 'out' ? 'Log out' : 'Done',
+      main: () => {
+        if (k === 'edit') { const name = S.dName.trim(); if (!name) return; put({ name, color: S.dColor }); }
+        close();
+        if (k === 'out' && this.props.onLogout) this.props.onLogout();
+      }
+    }, tabs);
+  }
+}
+</script>
+</body>
+</html>

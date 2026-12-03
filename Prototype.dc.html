@@ -21,6 +21,9 @@ body{margin:0}
     <div class="{{s.cls}}" style="--ct: {{s.ct}}; --cr: {{s.cr}}; --cb: {{s.cb}}; --cl: {{s.cl}}; display: {{s.display}}">
       <sc-if value="{{s.Splash}}" hint-placeholder-val="{{ false }}"><dc-import name="Splash" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Onboard}}" hint-placeholder-val="{{ false }}"><dc-import name="Onboard" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Signup}}" hint-placeholder-val="{{ false }}"><dc-import name="Signup" on-nav="{{nav}}" on-signup="{{signup}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Login}}" hint-placeholder-val="{{ false }}"><dc-import name="Login" on-nav="{{nav}}" on-login="{{login}}" email="{{lastEmail}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Profile}}" hint-placeholder-val="{{ false }}"><dc-import name="Profile" on-nav="{{nav}}" me="{{me}}" on-me="{{setMe}}" on-logout="{{logout}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Home}}" hint-placeholder-val="{{ false }}"><dc-import name="Home" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Map}}" hint-placeholder-val="{{ false }}"><dc-import name="Map" on-nav="{{nav}}" mv="{{mv}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Venue}}" hint-placeholder-val="{{ false }}"><dc-import name="Venue" on-nav="{{nav}}" mv="{{mv}}" hint-size="390px,844px"></dc-import></sc-if>
@@ -28,9 +31,9 @@ body{margin:0}
       <sc-if value="{{s.Session}}" hint-placeholder-val="{{ false }}"><dc-import name="Session" on-nav="{{nav}}" left="{{left}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Menu}}" hint-placeholder-val="{{ false }}"><dc-import name="Menu" on-nav="{{nav}}" tray="{{tray}}" on-tray="{{setTray}}" mv="{{mv}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Dish}}" hint-placeholder-val="{{ false }}"><dc-import name="Dish" on-nav="{{nav}}" dish="{{dish}}" on-add="{{addDish}}" hint-size="390px,844px"></dc-import></sc-if>
-      <sc-if value="{{s.Intake}}" hint-placeholder-val="{{ false }}"><dc-import name="Intake" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Intake}}" hint-placeholder-val="{{ false }}"><dc-import name="Intake" on-nav="{{nav}}" goal="{{me.goal}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Call}}" hint-placeholder-val="{{ false }}"><dc-import name="Call" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
-      <sc-if value="{{s.Bill}}" hint-placeholder-val="{{ false }}"><dc-import name="Bill" on-nav="{{nav}}" mv="{{mv}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Bill}}" hint-placeholder-val="{{ false }}"><dc-import name="Bill" on-nav="{{nav}}" pay="{{me.pay}}" mv="{{mv}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Done}}" hint-placeholder-val="{{ false }}"><dc-import name="Done" on-nav="{{nav}}" amount="{{paidAmt}}" hint-size="390px,844px"></dc-import></sc-if>
     </div>
   </sc-for>
@@ -78,13 +81,34 @@ body{margin:0}
   </button>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["Splash","Onboard","Home","Map","Venue","Queue","Session","Menu","Dish","Intake","Call","Bill","Done"],"default":"Splash"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["Splash","Onboard","Signup","Login","Profile","Home","Map","Venue","Queue","Session","Menu","Dish","Intake","Call","Bill","Done"],"default":"Splash"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
     const st = (p && p.start) || 'Splash';
     this.state = { a: { s: st, cls: 'layer' }, b: { s: null, cls: 'layer' }, active: 'a', hist: [{ s: st, tr: 'blur' }],
-      mode: 'off', big: false, ahead: 3, left: 52 * 60 + 18, paidAmt: '₱598.50', hold: -1, mv: 0, dish: null, tray: this.startTray() };
+      mode: 'off', big: false, ahead: 3, left: 52 * 60 + 18, paidAmt: '₱598.50', hold: -1, mv: 0, dish: null, tray: this.startTray(),
+      // Accounts by email. '' is a guest. Kept in memory only, so a reload clears them.
+      who: '', lastEmail: '', acc: { '': this.newGuest(), 'mika@example.com': Object.assign({ pw: 'samgyup4' }, { name: 'Mika', email: 'mika@example.com', color: '#FFF1C2', goal: 2000, pay: 0, alerts: true, visits: [
+      { name: 'Uling Samgyupsal', when: 'Nov 28', amount: 598.5, rounds: 4, brand: 'b-uling', t: 'u', fs: '24px' },
+      { name: 'Pakpak Wings', when: 'Nov 15', amount: 449, rounds: 3, brand: 'b-pakpak', t: 'pk', fs: '14px' },
+      { name: 'Sabaw Hotpot', when: 'Nov 2', amount: 699, rounds: 4, brand: 'b-sabaw', t: 'S', fs: '22px' }] }) } };
+    this.seated = false;
+    this.setMe = (o) => { const S = this.state; this.setState({ acc: Object.assign({}, S.acc, { [S.who]: Object.assign({}, S.acc[S.who], o) }) }); };
+    this.signup = (name, email, pw) => {
+      const A = this.state.acc;
+      if (A[email]) return 'This email has an account';
+      this.setState({ who: email, acc: Object.assign({}, A, { [email]: Object.assign({}, A[''], { name, email, pw, color: '#DDF3E4' }), '': this.newGuest() }) });
+      return '';
+    };
+    this.login = (email, pw) => {
+      const a = this.state.acc[email];
+      if (!a) return { email: 'No account with this email' };
+      if (a.pw !== pw) return { pw: 'Wrong password' };
+      this.setState({ who: email });
+      return {};
+    };
+    this.logout = () => { this.seated = false; this.setState({ lastEmail: this.state.who, who: '' }); this.nav('Login', 'blur'); };
     this.setTray = (tray) => this.setState({ tray });
     this.addDish = (id, n) => this.setState({ tray: Object.assign({}, this.state.tray, { [id]: (this.state.tray[id] || 0) + n }) });
     // "+10 min": two groups go ahead of you, once per wait.
@@ -93,26 +117,36 @@ class Component extends DCLogic {
     this.onStore = (e) => { if (e.key === 'roundr.menu') this.setState({ mv: this.state.mv + 1 }); };
     this.nav = this.nav.bind(this);
   }
+  newGuest() { return { name: 'Guest', email: '', color: '#F4F4F6', goal: 2000, pay: 0, alerts: true, visits: [] }; }
+  me() { return this.state.acc[this.state.who]; }
   startTray() { return { samgyup: 2, woo: 1, wraps: 1 }; }
   componentDidMount() { this.enter(this.state.a.s); window.addEventListener('storage', this.onStore); }
   componentWillUnmount() { window.removeEventListener('storage', this.onStore); clearTimeout(this.tm); clearTimeout(this.ft); clearInterval(this.qi); clearInterval(this.ci); clearTimeout(this.pt); }
   flash(ms) { clearTimeout(this.ft); this.setState({ big: true }); if (ms) this.ft = setTimeout(() => this.setState({ big: false }), ms); }
   enter(s) {
-    const timerS = ['Session', 'Menu', 'Dish', 'Intake', 'Call', 'Bill'];
+    const timerS = ['Session', 'Menu', 'Dish', 'Call', 'Bill'];
     clearTimeout(this.pt);
+    if (s === 'Session') this.seated = true;
+    if (s === 'Done' || s === 'Splash') this.seated = false;
+    // Seated diners keep the timer on every screen. Tapping it returns to the table.
+    this.roam = this.seated && ['Home', 'Map', 'Venue', 'Intake', 'Profile'].indexOf(s) >= 0;
+    const left = this.roam && timerS.indexOf(this.last) >= 0;
+    this.last = s;
+    if (s === 'Home' || s === 'Splash') { clearInterval(this.qi); this.qi = null; this.setState({ ahead: 3, hold: -1 }); }
     if (s === 'Queue') {
       this.setState({ mode: 'queue' });
-      this.flash(1600);
+      if (this.me().alerts) this.flash(1600); else this.setState({ big: false });
       if (!this.qi) this.qi = setInterval(() => {
         const a = Math.max(0, this.state.ahead - 1);
         this.setState({ ahead: a });
         if (a === 0) clearInterval(this.qi);
         // Only grow the top bar while the queue is on screen.
-        if (this.state.mode === 'queue') this.flash(a === 0 ? 0 : 1500);
+        if (this.state.mode === 'queue' && this.me().alerts) this.flash(a === 0 ? 0 : 1500);
       }, 3600);
-    } else if (timerS.indexOf(s) >= 0) {
+    } else if (this.roam || timerS.indexOf(s) >= 0) {
       clearTimeout(this.ft);
       this.setState({ mode: 'timer', big: false });
+      if (left) this.flash(1800);
       if (!this.ci) this.ci = setInterval(() => this.setState({ left: this.state.left > 0 ? this.state.left - 1 : 5400 }), 1000);
     } else if (s === 'Done') {
       this.setState({ mode: 'paid', big: true });
@@ -120,11 +154,12 @@ class Component extends DCLogic {
     } else {
       clearTimeout(this.ft);
       this.setState({ mode: 'off', big: false });
-      if (s === 'Home' || s === 'Splash') { clearInterval(this.qi); this.qi = null; clearInterval(this.ci); this.ci = null; this.setState({ ahead: 3, hold: -1, left: 52 * 60 + 18, tray: this.startTray() }); }
+      if (s === 'Home' || s === 'Splash') { clearInterval(this.ci); this.ci = null; this.setState({ left: 52 * 60 + 18, tray: this.startTray() }); }
     }
   }
   nav(to, tr, rect, extra) {
     if (extra && extra.amount) this.setState({ paidAmt: extra.amount });
+    if (to === 'Done' && this.state[this.state.active].s !== 'Done') this.setMe({ visits: [{ name: 'Uling Samgyupsal', when: 'Today', amount: parseFloat(String((extra && extra.amount) || this.state.paidAmt).replace(/[^0-9.]/g, '')), rounds: 4, brand: 'b-uling', t: 'u', fs: '24px' }].concat(this.me().visits) });
     if (extra && extra.dish) this.setState({ dish: extra.dish });
     if (this.tm) { clearTimeout(this.tm); this.finish(); }
     let hist = this.state.hist.slice();
@@ -144,7 +179,7 @@ class Component extends DCLogic {
       }
       to = prev.s; t = top.tr === 'push' ? 'back' : 'blur';
     } else {
-      if (to === 'Home') hist = [];
+      if (to === 'Home' || to === 'Login' || to === 'Signup') hist = [];
       hist.push({ s: to, tr: t });
     }
     const r = rect || {};
@@ -164,7 +199,7 @@ class Component extends DCLogic {
     this.old = null; this.setState(u);
   }
   renderVals() {
-    const names = ['Splash', 'Onboard', 'Home', 'Map', 'Venue', 'Queue', 'Session', 'Menu', 'Dish', 'Intake', 'Call', 'Bill', 'Done'];
+    const names = ['Splash', 'Onboard', 'Signup', 'Login', 'Profile', 'Home', 'Map', 'Venue', 'Queue', 'Session', 'Menu', 'Dish', 'Intake', 'Call', 'Bill', 'Done'];
     const mk = (sl) => {
       const o = { cls: sl.cls, ct: sl.ct || '30%', cr: sl.cr || '5%', cb: sl.cb || '40%', cl: sl.cl || '5%', display: sl.s ? 'block' : 'none' };
       names.forEach((n) => { o[n] = sl.s === n; });
@@ -178,12 +213,12 @@ class Component extends DCLogic {
       qText: this.state.ahead === 0 ? 'You’re next' : this.state.ahead + ' ahead',
       timer: m === 'timer' && !big, timerBig: m === 'timer' && big, paid: m === 'paid',
       off: (56.5 * (1 - L / 5400)).toFixed(1),
-      label: m === 'queue' ? 'Queue B-27' : m === 'timer' ? 'Time left' : 'Roundr'
+      label: m === 'queue' ? 'Queue B-27' : m === 'timer' ? (this.roam ? 'Back to your table' : 'Time left') : 'Roundr'
     };
     return {
-      slots: [mk(this.state.a), mk(this.state.b)], nav: this.nav, isl, paidAmt: this.state.paidAmt, hold: this.state.hold, addHold: this.addHold, mv: this.state.mv, dish: this.state.dish, tray: this.state.tray, setTray: this.setTray, addDish: this.addDish,
+      slots: [mk(this.state.a), mk(this.state.b)], nav: this.nav, isl, paidAmt: this.state.paidAmt, hold: this.state.hold, addHold: this.addHold, mv: this.state.mv, dish: this.state.dish, tray: this.state.tray, me: this.me(), setMe: this.setMe, signup: this.signup, login: this.login, logout: this.logout, lastEmail: this.state.lastEmail, setTray: this.setTray, addDish: this.addDish,
       ahead: this.state.ahead, left: L, clock: pad(Math.floor(L / 60)) + ':' + pad(L % 60),
-      tapIsland: () => { if (m === 'queue' || m === 'timer') this.flash(2200); }
+      tapIsland: () => { if (this.roam) this.nav('Session', 'blur'); else if (m === 'queue' || m === 'timer') this.flash(2200); }
     };
   }
 }

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr sign up</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr" style="background: #FFE3D6">
+<style>.shk1{animation:shk1 .4s ease}.shk2{animation:shk2 .4s ease}@keyframes shk1{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes shk2{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}</style>
+  <div style="position: absolute; left: 24px; right: 24px; top: 62px; display: flex; justify-content: space-between; align-items: center">
+    <svg class="pop" viewBox="0 0 100 100" width="52" height="52" role="img" aria-label="Roundr"><defs><mask id="su"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#0E0E10" mask="url(#su)"></circle><circle cx="84" cy="18" r="7" fill="#FF4A1C"></circle><ellipse class="blink" cx="38" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse><ellipse class="blink" cx="58" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse></svg>
+    <button type="button" class="pill" onClick="{{guest}}" style="height: 44px; background: rgba(255,255,255,.7)">Skip</button>
+  </div>
+  <h1 class="d" style="position: absolute; left: 24px; top: 138px; font-size: 52px"><span class="w"><span style="--i: 1">Tara,</span></span><br><span class="w"><span style="--i: 2">kain.</span></span></h1>
+  <div class="up" style="--i: 3; position: absolute; left: 24px; right: 24px; top: 268px; display: flex; flex-direction: column; gap: 10px">
+    <div>
+      <input type="text" value="{{name}}" onChange="{{nameSet}}" onKeyDown="{{enter}}" placeholder="Name" aria-label="Name" autocomplete="off" maxlength="16" style="width: 100%; height: 58px; border: 0; border-radius: 999px; background: #fff; padding: 0 24px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10; box-shadow: {{nameRing}}; transition: box-shadow .3s">
+      <sc-if value="{{nameBad}}" hint-placeholder-val="{{ false }}"><div class="fade" role="alert" style="color: #B3290A; font-weight: 700; font-size: 13px; padding: 5px 24px 0">{{nameErr}}</div></sc-if>
+    </div>
+    <div>
+      <input type="email" value="{{email}}" onChange="{{emailSet}}" onKeyDown="{{enter}}" placeholder="Email" aria-label="Email" autocomplete="off"  style="width: 100%; height: 58px; border: 0; border-radius: 999px; background: #fff; padding: 0 24px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10; box-shadow: {{emailRing}}; transition: box-shadow .3s">
+      <sc-if value="{{emailBad}}" hint-placeholder-val="{{ false }}"><div class="fade" role="alert" style="color: #B3290A; font-weight: 700; font-size: 13px; padding: 5px 24px 0">{{emailErr}}</div></sc-if>
+    </div>
+    <div style="position: relative">
+      <input type="{{pwType}}" value="{{pw}}" onChange="{{pwSet}}" onKeyDown="{{enter}}" placeholder="Password" aria-label="Password" autocomplete="off"  style="width: 100%; height: 58px; border: 0; border-radius: 999px; background: #fff; padding: 0 58px 0 24px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10; box-shadow: {{pwRing}}; transition: box-shadow .3s">
+      <button type="button" onClick="{{peek}}" aria-pressed="{{peekOn}}" aria-label="Show password" style="position: absolute; right: 8px; top: 7px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{peekC}}; transition: color .3s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+      <sc-if value="{{pwBad}}" hint-placeholder-val="{{ false }}"><div class="fade" role="alert" style="color: #B3290A; font-weight: 700; font-size: 13px; padding: 5px 24px 0">{{pwErr}}</div></sc-if>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px; padding: 2px 24px 0" aria-hidden="true">
+      <sc-for list="{{bars}}" as="b" hint-placeholder-count="4"><span style="flex: 1; height: 4px; border-radius: 4px; background: {{b.c}}; transition: background .4s"></span></sc-for>
+      <span style="width: 62px; text-align: right; font-weight: 700; font-size: 13px; color: #3C3C43">{{strength}}</span>
+    </div>
+    <button type="button" role="checkbox" aria-checked="{{okOn}}" onClick="{{okTap}}" style="border: 0; background: transparent; min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; font-weight: 700; font-size: 14px; color: {{okC}}">
+      <span style="width: 28px; height: 28px; border-radius: 50%; background: {{okBg}}; box-shadow: {{okRing}}; flex: none; display: flex; align-items: center; justify-content: center; transition: background .3s"><sc-if value="{{ok}}" hint-placeholder-val="{{ false }}"><span class="pop" style="display: flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if></span>
+      I agree to the Terms and Privacy Policy
+    </button>
+  </div>
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 88px; display: flex; justify-content: center">
+    <button type="button" onClick="{{go}}" aria-label="Sign up" class="{{btnCls}}" style="height: 60px; width: {{btnW}}; border-radius: 999px; border: 0; background: {{btnBg}}; color: #fff; font-weight: 700; font-size: 17px; cursor: pointer; padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: width .6s cubic-bezier(.32,1.42,.5,1), background .3s">
+      <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><span>Sign up</span></sc-if>
+      <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><span class="pop" style="display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+    </button>
+  </div>
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 34px; display: flex; justify-content: center; align-items: center; gap: 4px; font-weight: 600; color: #3C3C43">Have an account?<button type="button" onClick="{{swap}}" style="border: 0; background: transparent; height: 44px; padding: 0 6px; font-weight: 800; font-size: 15px; color: #0E0E10; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Log in</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"onSignup":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { name: '', email: '', pw: '', show: false, ok: false, err: {}, n: 0, done: false }; }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  finish() {
+    const nav = this.props.onNav;
+    this.setState({ done: true, err: {} });
+    this.tm = setTimeout(() => nav ? nav('Home', 'zoom', { t: '82%', b: '10%', l: '43%', r: '43%' }) : this.setState({ done: false }), 900);
+  }
+  fail(err) { this.setState({ err, n: this.state.n + 1 }); }
+  renderVals() {
+    const nav = this.props.onNav, S = this.state;
+    const set = (k) => (e) => this.setState({ [k]: e.target.value, err: Object.assign({}, S.err, { [k]: '' }) });
+    const go = () => {
+      if (S.done) return;
+      const name = S.name.trim(), email = S.email.trim().toLowerCase(), err = {};
+      if (!name) err.name = 'Add your name';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err.email = 'Check your email';
+      if (S.pw.length < 8) err.pw = 'Use 8 characters or more';
+      if (!S.ok) err.ok = 'x';
+      // The app keeps the account in memory only. It is gone after a reload.
+      if (!Object.keys(err).length && this.props.onSignup) { const e = this.props.onSignup(name, email, S.pw); if (e) err.email = e; }
+      if (Object.keys(err).length) this.fail(err); else this.finish();
+    };
+    const p = S.pw, score = !p ? 0 : p.length < 8 ? 1 : 2 + (/[a-z]/i.test(p) && /\d/.test(p) ? 1 : 0) + (p.length >= 12 || /[^a-z0-9]/i.test(p) ? 1 : 0);
+    return {
+      name: S.name, nameSet: set('name'), nameBad: !!S.err.name, nameErr: S.err.name || '', nameRing: S.err.name ? '0 0 0 3px #B3290A' : 'none',
+      email: S.email, emailSet: set('email'), emailBad: !!S.err.email, emailErr: S.err.email || '', emailRing: S.err.email ? '0 0 0 3px #B3290A' : 'none',
+      pw: S.pw, pwSet: set('pw'), pwBad: !!S.err.pw, pwErr: S.err.pw || '', pwRing: S.err.pw ? '0 0 0 3px #B3290A' : 'none',
+      enter: (e) => { if (e.key === 'Enter') go(); }, go,
+      pwType: S.show ? 'text' : 'password', peek: () => this.setState({ show: !S.show }), peekOn: S.show ? 'true' : 'false', peekC: S.show ? '#FF4A1C' : '#6A6A72',
+      idle: !S.done, done: S.done, btnW: S.done ? '60px' : '342px', btnBg: S.done ? '#12A150' : '#0E0E10', btnCls: S.n && !S.done ? (S.n % 2 ? 'press shk1' : 'press shk2') : 'press',
+      guest: () => nav && nav('Home', 'blur'),
+      bars: [0, 1, 2, 3].map((i) => ({ c: i >= score ? 'rgba(14,14,16,.12)' : score === 1 ? '#FF4A1C' : score === 2 ? '#B7791F' : '#12A150' })),
+      strength: ['', 'Short', 'Okay', 'Good', 'Strong'][score],
+      ok: S.ok, okOn: S.ok ? 'true' : 'false', okBg: S.ok ? '#12A150' : '#fff', okC: S.err.ok ? '#B3290A' : '#0E0E10', okRing: S.err.ok ? '0 0 0 3px #B3290A' : 'none',
+      okTap: () => this.setState({ ok: !S.ok, err: Object.assign({}, S.err, { ok: '' }) }),
+      swap: () => nav && nav('Login', 'blur')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -143,9 +143,9 @@ body{margin:0}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"mv":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"pay":{"editor":null},"mv":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { mode: 0, pay: 0, v: 0, paid: false, k: 0, as: { t1: [0], t2: [1, 2] }, sheet: '', who: ['', '', '', ''], vo: -1, code: '', bad: false }; }
+  constructor(p) { super(p); this.state = { mode: 0, pay: (p && p.pay) || 0, v: 0, paid: false, k: 0, as: { t1: [0], t2: [1, 2] }, sheet: '', who: ['', '', '', ''], vo: -1, code: '', bad: false }; }
   componentDidMount() { const t0 = Date.now(); this.iv = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / 900); this.setState({ k: 1 - Math.pow(1 - k, 3) }); if (k >= 1) clearInterval(this.iv); }, 30); }
   componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tm); }
   renderVals() {

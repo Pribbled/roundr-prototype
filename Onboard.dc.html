@@ -85,7 +85,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); this.state = { s: 0 }; }
   renderVals() {
     const s = this.state.s, nav = this.props.onNav;
-    const done = () => nav && nav('Home', 'zoom', { t: '90%', b: '3%', l: '70%', r: '6%' });
+    const done = (to) => nav && nav(to, 'zoom', { t: '90%', b: '3%', l: '70%', r: '6%' });
     const P = [['M', '#FF4A1C', 18, 30], ['K', '#FFF1C2', 222, 30], ['P', '#DDF3E4', 18, 210], ['R', '#E9E3FF', 222, 210]];
     return {
       bg: ['#FFE3D6', '#DDF3E4', '#FFF1C2'][s],
@@ -96,8 +96,8 @@ class Component extends DCLogic {
       ringOff: s === 1 ? 70 : 276,
       people: P.map((p, i) => ({ i: p[0], bg: p[1], x: (s === 2 ? p[2] : 121) + 'px', y: (s === 2 ? p[3] : 120) + 'px', sc: s === 2 ? 1 : 0.3, d: (i * 0.08) + 's' })),
       nextW: s === 2 ? '200px' : '64px', nextLabel: s === 2 ? 'Start' : 'Next', skipOp: s === 2 ? 0 : 1,
-      next: () => (s < 2 ? this.setState({ s: s + 1 }) : done()),
-      skip: done
+      next: () => (s < 2 ? this.setState({ s: s + 1 }) : done('Signup')),
+      skip: () => done('Login')
     };
   }
 }

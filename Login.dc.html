@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr log in</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr" style="background: #FFF1C2">
+<style>.shk1{animation:shk1 .4s ease}.shk2{animation:shk2 .4s ease}@keyframes shk1{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes shk2{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}</style>
+  <div style="position: absolute; left: 24px; right: 24px; top: 62px; display: flex; justify-content: space-between; align-items: center">
+    <svg class="pop" viewBox="0 0 100 100" width="52" height="52" role="img" aria-label="Roundr"><defs><mask id="li"><rect width="100" height="100" fill="#fff"></rect><circle cx="84" cy="18" r="24" fill="#000"></circle></mask></defs><circle cx="50" cy="50" r="45" fill="#0E0E10" mask="url(#li)"></circle><circle cx="84" cy="18" r="7" fill="#FF4A1C"></circle><ellipse class="blink" cx="38" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse><ellipse class="blink" cx="58" cy="54" rx="4.5" ry="6.5" fill="#fff"></ellipse></svg>
+    <button type="button" class="pill" onClick="{{guest}}" style="height: 44px; background: rgba(255,255,255,.7)">Skip</button>
+  </div>
+  <h1 class="d" style="position: absolute; left: 24px; top: 138px; font-size: 52px"><span class="w"><span style="--i: 1">Kain</span></span><br><span class="w"><span style="--i: 2">ulit?</span></span></h1>
+  <div class="up" style="--i: 3; position: absolute; left: 24px; right: 24px; top: 268px; display: flex; flex-direction: column; gap: 10px">
+    <div>
+      <input type="email" value="{{email}}" onChange="{{emailSet}}" onKeyDown="{{enter}}" placeholder="Email" aria-label="Email" autocomplete="off"  style="width: 100%; height: 58px; border: 0; border-radius: 999px; background: #fff; padding: 0 24px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10; box-shadow: {{emailRing}}; transition: box-shadow .3s">
+      <sc-if value="{{emailBad}}" hint-placeholder-val="{{ false }}"><div class="fade" role="alert" style="color: #B3290A; font-weight: 700; font-size: 13px; padding: 5px 24px 0">{{emailErr}}</div></sc-if>
+    </div>
+    <div style="position: relative">
+      <input type="{{pwType}}" value="{{pw}}" onChange="{{pwSet}}" onKeyDown="{{enter}}" placeholder="Password" aria-label="Password" autocomplete="off"  style="width: 100%; height: 58px; border: 0; border-radius: 999px; background: #fff; padding: 0 58px 0 24px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10; box-shadow: {{pwRing}}; transition: box-shadow .3s">
+      <button type="button" onClick="{{peek}}" aria-pressed="{{peekOn}}" aria-label="Show password" style="position: absolute; right: 8px; top: 7px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; color: {{peekC}}; transition: color .3s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+      <sc-if value="{{pwBad}}" hint-placeholder-val="{{ false }}"><div class="fade" role="alert" style="color: #B3290A; font-weight: 700; font-size: 13px; padding: 5px 24px 0">{{pwErr}}</div></sc-if>
+    </div>
+    <button type="button" onClick="{{forgot}}" style="align-self: flex-end; border: 0; background: transparent; height: 44px; padding: 0 12px; font-weight: 800; font-size: 14px; cursor: pointer">Forgot password?</button>
+  </div>
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 88px; display: flex; justify-content: center">
+    <button type="button" onClick="{{go}}" aria-label="Log in" class="{{btnCls}}" style="height: 60px; width: {{btnW}}; border-radius: 999px; border: 0; background: {{btnBg}}; color: #fff; font-weight: 700; font-size: 17px; cursor: pointer; padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: width .6s cubic-bezier(.32,1.42,.5,1), background .3s">
+      <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><span>Log in</span></sc-if>
+      <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><span class="pop" style="display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+    </button>
+  </div>
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 34px; display: flex; justify-content: center; align-items: center; gap: 4px; font-weight: 600; color: #3C3C43">New here?<button type="button" onClick="{{swap}}" style="border: 0; background: transparent; height: 44px; padding: 0 6px; font-weight: 800; font-size: 15px; color: #0E0E10; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Sign up</button></div>
+
+  <sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="fade" onClick="{{close}}" aria-label="Close" style="position: absolute; inset: 0; border: 0; background: rgba(14,14,16,.35); z-index: 25; cursor: pointer"></button>
+    <div class="up" role="dialog" aria-label="Reset password" style="position: absolute; left: 14px; right: 14px; bottom: 34px; border-radius: 34px; background: #fff; padding: 22px 18px 18px; z-index: 26; box-shadow: 0 30px 60px -20px rgba(14,14,16,.5); display: flex; flex-direction: column; gap: 14px">
+      <div class="d" style="font-size: 24px">Reset password</div>
+      <input type="email" value="{{rEmail}}" onChange="{{rSet}}" placeholder="Email" aria-label="Email for reset" autocomplete="off" style="width: 100%; height: 50px; border: 0; border-radius: 999px; background: #F4F4F6; padding: 0 20px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10; box-shadow: {{rRing}}">
+      <button type="button" class="btn" onClick="{{send}}" style="width: 100%; background: {{sendBg}}">{{sendText}}</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"onLogin":{"editor":null},"email":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    // The sample account is filled in so the demo takes one tap.
+    const email = (p && p.email) || 'mika@example.com';
+    this.state = { email, pw: email === 'mika@example.com' ? 'samgyup4' : '', show: false, err: {}, n: 0, done: false, sheet: false, rEmail: '', rBad: false, sent: false };
+  }
+  componentWillUnmount() { clearTimeout(this.tm); }
+  finish() {
+    const nav = this.props.onNav;
+    this.setState({ done: true, err: {} });
+    this.tm = setTimeout(() => nav ? nav('Home', 'zoom', { t: '82%', b: '10%', l: '43%', r: '43%' }) : this.setState({ done: false }), 900);
+  }
+  fail(err) { this.setState({ err, n: this.state.n + 1 }); }
+  renderVals() {
+    const nav = this.props.onNav, S = this.state;
+    const set = (k) => (e) => this.setState({ [k]: e.target.value, err: Object.assign({}, S.err, { [k]: '' }) });
+    const go = () => {
+      if (S.done) return;
+      const email = S.email.trim().toLowerCase(), err = {};
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err.email = 'Check your email';
+      if (!S.pw) err.pw = 'Add your password';
+      if (!Object.keys(err).length && this.props.onLogin) Object.assign(err, this.props.onLogin(email, S.pw));
+      if (Object.keys(err).length) this.fail(err); else this.finish();
+    };
+    return {
+      email: S.email, emailSet: set('email'), emailBad: !!S.err.email, emailErr: S.err.email || '', emailRing: S.err.email ? '0 0 0 3px #B3290A' : 'none',
+      pw: S.pw, pwSet: set('pw'), pwBad: !!S.err.pw, pwErr: S.err.pw || '', pwRing: S.err.pw ? '0 0 0 3px #B3290A' : 'none',
+      enter: (e) => { if (e.key === 'Enter') go(); }, go,
+      pwType: S.show ? 'text' : 'password', peek: () => this.setState({ show: !S.show }), peekOn: S.show ? 'true' : 'false', peekC: S.show ? '#FF4A1C' : '#6A6A72',
+      idle: !S.done, done: S.done, btnW: S.done ? '60px' : '342px', btnBg: S.done ? '#12A150' : '#0E0E10', btnCls: S.n && !S.done ? (S.n % 2 ? 'press shk1' : 'press shk2') : 'press',
+      guest: () => nav && nav('Home', 'blur'),
+      swap: () => nav && nav('Signup', 'blur'),
+      sheet: S.sheet, forgot: () => this.setState({ sheet: true, rEmail: S.email, rBad: false, sent: false }), close: () => this.setState({ sheet: false }),
+      rEmail: S.rEmail, rSet: (e) => this.setState({ rEmail: e.target.value, rBad: false, sent: false }), rRing: S.rBad ? '0 0 0 3px #B3290A' : 'none',
+      // Pretend: no email is sent.
+      send: () => { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.rEmail.trim())) this.setState({ rBad: true }); else this.setState({ sent: true }); },
+      sendText: S.rBad ? 'Check your email' : S.sent ? 'Link sent' : 'Send link', sendBg: S.sent ? '#0B6B33' : '#0E0E10'
+    };
+  }
+}
+</script>
+</body>
+</html>
