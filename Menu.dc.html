@@ -25,11 +25,12 @@ body{margin:0}
   </div>
   <h1 class="d" style="position: absolute; left: 20px; top: 112px; font-size: 36px"><span class="w"><span style="--i: 1">Round</span></span> <span class="w"><span style="--i: 2; color: #FF4A1C">4</span></span></h1>
 
-  <div style="position: absolute; left: 20px; right: 20px; top: 168px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+  <div onScroll="{{scroll}}" style="position: absolute; left: 20px; right: 20px; top: 168px; bottom: 0; padding-bottom: 110px; overflow-y: auto; scrollbar-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 172px; align-content: start; gap: 12px">
     <sc-for list="{{items}}" as="m" hint-placeholder-count="6">
       <div class="pop" style="--i: {{m.i}}; position: relative; height: 172px; border-radius: 28px; background: {{m.bg}}">
-        <button type="button" onClick="{{m.add}}" aria-label="Add {{m.name}}" class="press" style="position: absolute; left: 50%; top: 12px; width: 108px; height: 108px; margin-left: -54px; border-radius: 50%; overflow: hidden; border: 0; padding: 0; box-shadow: 0 14px 24px -12px rgba(0,0,0,.45)"><img class="photo" src="{{m.src}}" alt="{{m.name}}"></button>
+        <button type="button" onClick="{{m.add}}" aria-label="Add {{m.name}}" disabled="{{m.out}}" class="press" style="opacity: {{m.op}}; position: absolute; left: 50%; top: 12px; width: 108px; height: 108px; margin-left: -54px; border-radius: 50%; overflow: hidden; border: 0; padding: 0; box-shadow: 0 14px 24px -12px rgba(0,0,0,.45)"><img class="photo" src="{{m.src}}" alt="{{m.name}}"></button>
         <button type="button" onClick="{{m.open}}" aria-label="Details for {{m.name}}" style="position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.8); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-7 7M4 20l7-7"></path></svg></button>
+        <sc-if value="{{m.out}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; top: 54px; margin-left: -42px; width: 84px; height: 28px; border-radius: 999px; background: #0E0E10; color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center">Sold out</span></sc-if>
         <sc-if value="{{m.some}}" hint-placeholder-val="{{ false }}">
           <span class="pop" style="position: absolute; right: 8px; top: 8px; height: 36px; border-radius: 999px; background: #0E0E10; color: #fff; display: flex; align-items: center; padding: 0 12px 0 0; z-index: 2">
             <button type="button" onClick="{{m.dec}}" aria-label="Remove one {{m.name}}" style="width: 36px; height: 36px; border: 0; background: transparent; color: #fff; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center">−</button>
@@ -83,51 +84,55 @@ body{margin:0}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"tray":{"editor":null},"onTray":{"editor":null},"mv":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { q: [2, 1, 0, 0, 1, 0], n: 0, last: 0, sent: false, review: false, d: 0 }; }
+  constructor(p) { super(p); this.state = { q: { samgyup: 2, woo: 1, wraps: 1 }, n: 0, last: 0, sent: false, review: false, d: 0 }; this.sc = 0; }
   componentWillUnmount() { clearTimeout(this.tm); clearTimeout(this.tm2); }
   renderVals() {
     const nav = this.props.onNav;
-    const M = [
-      ['Samgyup', 780, './assets/c0c058107b25e05ea66b7f9771971db7.jpg', '#FFE3D6', true],
-      ['Woo beef', 640, './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', '#FFF1C2', true],
-      ['Spicy pork', 520, './assets/2a779c209478a86814ff508a40c871b7.jpg', '#FFE3D6', true],
-      ['Bulgogi', 480, './assets/0bbc52db76372e0ae7cd66300a1668b7.jpg', '#E9E3FF', true],
-      ['Wraps', 210, './assets/59636cfb8761443088a603d8af171d8a.jpg', '#DDF3E4', false],
-      ['Pancake', 290, './assets/012a7415ddeea75252fd36a80fc605d9.jpg', '#DCEBFF', false]
+    // The restaurant's edited menu, or the one below if nothing was edited.
+    let saved = null; try { saved = JSON.parse(sessionStorage.getItem('roundr.menu')); } catch (e) {}
+    const M = saved ? saved.dishes : [
+      { id: 'samgyup', name: 'Samgyup', kcal: 780, src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', bg: '#FFE3D6', plate: true, stock: 'pork', kg: 0.15, g: 150, base: 780, fat: 80, pro: 14, carb: 0, on: true },
+      { id: 'woo', name: 'Woo beef', kcal: 640, src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', bg: '#FFF1C2', plate: true, stock: 'beef', kg: 0.15, g: 150, base: 640, fat: 56, pro: 34, carb: 0, on: true },
+      { id: 'spicy', name: 'Spicy pork', kcal: 520, src: './assets/2a779c209478a86814ff508a40c871b7.jpg', bg: '#FFE3D6', plate: true, stock: 'pork', kg: 0.15, g: 150, base: 520, fat: 36, pro: 32, carb: 17, on: true },
+      { id: 'bulgogi', name: 'Bulgogi', kcal: 480, src: './assets/0bbc52db76372e0ae7cd66300a1668b7.jpg', bg: '#E9E3FF', plate: true, stock: 'beef', kg: 0.15, g: 150, base: 480, fat: 26, pro: 36, carb: 26, on: true },
+      { id: 'wraps', name: 'Wraps', kcal: 210, src: './assets/59636cfb8761443088a603d8af171d8a.jpg', bg: '#DDF3E4', plate: false, stock: 'lettuce', kg: 0.1, g: 100, base: 210, fat: 10, pro: 12, carb: 18, on: true },
+      { id: 'pancake', name: 'Pancake', kcal: 290, src: './assets/012a7415ddeea75252fd36a80fc605d9.jpg', bg: '#DCEBFF', plate: false, stock: 'pancake', kg: 0.12, g: 120, base: 290, fat: 14, pro: 8, carb: 33, on: true }
     ];
-    const q = this.state.q, n = this.state.n;
+    const tray = this.props.tray || this.state.q, n = this.state.n;
+    const q = M.map((m) => m.on ? tray[m.id] || 0 : 0);
+    const put = (i, k) => { const t = Object.assign({}, tray); t[M[i].id] = Math.max(0, k); if (this.props.onTray) this.props.onTray(t); else this.setState({ q: t }); };
     let plates = 0, count = 0; const stackSrc = [];
-    M.forEach((m, i) => { if (m[4]) plates += q[i]; count += q[i]; for (let k = 0; k < q[i]; k++) stackSrc.push(m[2]); });
+    M.forEach((m, i) => { if (m.plate) plates += q[i]; count += q[i]; for (let k = 0; k < q[i]; k++) stackSrc.push(m.src); });
     const items = M.map((m, i) => {
-      const c = i % 2, r = Math.floor(i / 2);
-      return { name: m[0], kcal: m[1] + ' kcal', src: m[2], bg: m[3], q: q[i], some: q[i] > 0, i: 2 + i,
+      const c = i % 2, r = Math.floor(i / 2), y = 168 + r * 184 - this.sc;
+      return { name: m.name, kcal: m.kcal + ' kcal', src: m.src, bg: m.bg, q: q[i], some: q[i] > 0, i: 2 + i, out: !m.on, op: m.on ? 1 : .35,
         qa: (q[i] + this.state.d) % 2 === 0, qb: (q[i] + this.state.d) % 2 === 1,
-        add: () => { const nq = q.slice(); nq[i]++; this.setState({ q: nq, n: n + 1, last: i }); },
-        dec: () => { const nq = q.slice(); nq[i] = Math.max(0, nq[i] - 1); this.setState({ q: nq, d: this.state.d + 1 }); },
-        open: () => nav && nav('Dish', 'zoom', { t: (168 + r * 184) / 8.44 + '%', b: (844 - 168 - r * 184 - 172) / 8.44 + '%', l: (20 + c * 181) / 3.9 + '%', r: (390 - 20 - c * 181 - 169) / 3.9 + '%' }) };
+        add: () => { if (!m.on) return; put(i, q[i] + 1); this.setState({ n: n + 1, last: i, at: this.sc }); },
+        dec: () => { put(i, q[i] - 1); this.setState({ d: this.state.d + 1 }); },
+        open: () => m.on && nav && nav('Dish', 'zoom', { t: y / 8.44 + '%', b: (844 - y - 172) / 8.44 + '%', l: (20 + c * 181) / 3.9 + '%', r: (390 - 20 - c * 181 - 169) / 3.9 + '%' }, { dish: m }) };
     });
-    const li = this.state.last, lc = li % 2, lr = Math.floor(li / 2);
-    const fxN = 20 + lc * 181 + 30, fyN = 168 + lr * 184 + 12;
+    const li = Math.min(this.state.last, Math.max(0, M.length - 1)), lc = li % 2, lr = Math.floor(li / 2);
+    const fxN = 20 + lc * 181 + 30, fyN = 168 + lr * 184 + 12 - (this.state.at || 0);
     const over = plates > 4;
     const pace = [0, 1, 2, 3, 4].map((k) => ({ c: k < plates ? (k >= 4 ? '#FF4A1C' : '#0E0E10') : '#E9E9ED', s: k < plates ? 1 : .8, cls: over && k === 4 ? 'wiggle' : '' }));
     const sent = this.state.sent, rv = this.state.review && !sent;
     const inTray = [];
-    M.forEach((m, i) => { if (q[i] > 0) inTray.push({ name: m[0], src: m[2], q: q[i], i: inTray.length, last: q[i] === 1, notLast: q[i] > 1,
-      decLabel: q[i] === 1 ? 'Remove ' + m[0] : 'Remove one ' + m[0],
-      inc: () => { const nq = q.slice(); nq[i]++; this.setState({ q: nq }); },
-      dec: () => { const nq = q.slice(); nq[i] = Math.max(0, nq[i] - 1); this.setState({ q: nq, d: this.state.d + 1 }); } }); });
+    M.forEach((m, i) => { if (q[i] > 0) inTray.push({ name: m.name, src: m.src, q: q[i], i: inTray.length, last: q[i] === 1, notLast: q[i] > 1,
+      decLabel: q[i] === 1 ? 'Remove ' + m.name : 'Remove one ' + m.name,
+      inc: () => put(i, q[i] + 1),
+      dec: () => { put(i, q[i] - 1); this.setState({ d: this.state.d + 1 }); } }); });
     return {
       review: rv, reviewA: rv ? 'true' : 'false', inTray, trayEmpty: inTray.length === 0, chev: rv ? '180deg' : '0deg',
       toggleReview: () => this.setState({ review: !this.state.review }), closeReview: () => this.setState({ review: false }),
       items, pace, paceLabel: plates + ' of 4 plates',
-      flyA: n > 0 && n % 2 === 1 && !sent, flyB: n > 0 && n % 2 === 0 && !sent, fsrc: M[li][2],
+      flyA: n > 0 && n % 2 === 1 && !sent, flyB: n > 0 && n % 2 === 0 && !sent, fsrc: M[li] ? M[li].src : '', scroll: (e) => { this.sc = e.target.scrollTop; },
       fx: fxN + 'px', fy: fyN + 'px', ax: (20 - fxN) + 'px', ay: (780 - fyN - 30) + 'px',
       stack: stackSrc.slice(-3).map((s, k) => ({ src: s, ml: k === 0 ? '0' : '-16px' })),
       count: count + ' plates', even: n % 2 === 0, odd: n % 2 === 1,
       open: !sent, sent, trayW: sent ? '64px' : '350px', trayL: sent ? '163px' : '20px', trayBg: sent ? '#12A150' : '#0E0E10',
-      send: () => { if (count === 0) return; this.setState({ sent: true, review: false }); if (nav) try { sessionStorage.setItem('roundr.orders', JSON.stringify(JSON.parse(sessionStorage.getItem('roundr.orders') || '[]').concat([q]))); } catch (e) {} this.tm = setTimeout(() => { if (nav) nav('back'); else this.tm2 = setTimeout(() => this.setState({ sent: false }), 600); }, 1500); },
+      send: () => { if (count === 0) return; this.setState({ sent: true, review: false }); if (nav) try { sessionStorage.setItem('roundr.orders', JSON.stringify(JSON.parse(sessionStorage.getItem('roundr.orders') || '[]').concat([M.reduce((o, m, i) => { if (q[i]) o[m.id] = q[i]; return o; }, {})]))); } catch (e) {} this.tm = setTimeout(() => { if (nav) { if (this.props.onTray) this.props.onTray({}); nav('back'); } else this.tm2 = setTimeout(() => this.setState({ sent: false }), 600); }, 1500); },
       back: () => nav && nav('back')
     };
   }

@@ -27,7 +27,7 @@ body{margin:0}
     <div class="d" style="font-size: {{totalFs}}; line-height: 53px">₱{{total}}</div>
     <sc-if value="{{isEq}}" hint-placeholder-val="{{ true }}">
     <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px">
-      <div class="up" style="--i: 2; display: flex; justify-content: space-between; font-weight: 700"><span>Mix set × 4</span><span class="n" style="font-size: 14px">2,196</span></div>
+      <div class="up" style="--i: 2; display: flex; justify-content: space-between; font-weight: 700"><span>{{setName}} set × 4</span><span class="n" style="font-size: 14px">{{setSum}}</span></div>
       <div class="up" style="--i: 3; display: flex; justify-content: space-between; font-weight: 700"><span>Iced tea × 2</span><span class="n" style="font-size: 14px">198</span></div>
       <div class="up" style="--i: 4; display: flex; justify-content: space-between; font-weight: 700; color: #0B6B33"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #12A150"></span>Leftovers</span><span class="n" style="font-size: 14px">0</span></div>
     </div>
@@ -143,7 +143,7 @@ body{margin:0}
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"mv":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { mode: 0, pay: 0, v: 0, paid: false, k: 0, as: { t1: [0], t2: [1, 2] }, sheet: '', who: ['', '', '', ''], vo: -1, code: '', bad: false }; }
   componentDidMount() { const t0 = Date.now(); this.iv = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / 900); this.setState({ k: 1 - Math.pow(1 - k, 3) }); if (k >= 1) clearInterval(this.iv); }, 30); }
@@ -151,10 +151,13 @@ class Component extends DCLogic {
   renderVals() {
     const nav = this.props.onNav, mode = this.state.mode, paid = this.state.paid, v = this.state.v;
     const as = this.state.as;
-    const share = [549, 549, 549, 549];
+    let saved = null; try { saved = JSON.parse(sessionStorage.getItem('roundr.menu')); } catch (e) {}
+    const mix = saved ? saved.sets[1] : { name: 'Mix', price: 549 };
+    const each = mix.price;
+    const share = [each, each, each, each];
     ['t1', 't2'].forEach((t) => { const g = as[t]; if (g.length) g.forEach((p) => { share[p] += 99 / g.length; }); else share.forEach((x, p) => { share[p] += 99 / 4; }); });
     const cents = (x) => Math.round(x * 100) / 100;
-    const before = mode === 0 ? [598.5, 598.5, 598.5, 598.5] : share.map(cents);
+    const before = mode === 0 ? share.map(() => each + 49.5) : share.map(cents);
     const preOk = [false, true, false, false];
     // Senior / PWD: take out the 12% VAT, then 20% off, on that person's share only.
     // A voucher goes to the other unpaid shares, since the two can't be combined.
@@ -183,7 +186,7 @@ class Component extends DCLogic {
         tog: () => { if (locked) return; const g = as[key].slice(); const ix = g.indexOf(p); if (ix >= 0) g.splice(ix, 1); else g.push(p); this.setState({ as: Object.assign({}, as, { [key]: g }) }); } };
     });
     const rows = [
-      { name: 'Mix set', price: '₱549 each', src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', photo: true, cup: false, who: mkWho('set', true), i: 2 },
+      { name: mix.name + ' set', price: '₱' + each.toLocaleString('en-US') + ' each', src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', photo: true, cup: false, who: mkWho('set', true), i: 2 },
       { name: 'Iced tea', price: '₱99', src: '', photo: false, cup: true, who: mkWho('t1', false), i: 3 },
       { name: 'Iced tea', price: '₱99', src: '', photo: false, cup: true, who: mkWho('t2', false), i: 4 }
     ];
@@ -206,7 +209,7 @@ class Component extends DCLogic {
       voRows: VO.map((x, i) => { const on = i === this.state.vo; return { name: x.name, code: x.code, on: on ? 'true' : 'false', bg: on ? '#DDF3E4' : '#F4F4F6', c: on ? '#0B6B33' : '#0E0E10', act: on ? 'Remove' : 'Use', tap: () => this.setState({ vo: on ? -1 : i, bad: false }) }; }),
       code: this.state.code, codeBad: this.state.bad, setCode: (e) => this.setState({ code: e.target.value, bad: false }),
       apply: () => { const c = this.state.code.trim().toUpperCase(); if (!c) return; const ix = VO.findIndex((x) => x.code === c); this.setState(ix < 0 ? { bad: true } : { vo: ix, code: '', bad: false }); },
-      rows, isEq: mode === 0, isItem: mode === 1,
+      setName: mix.name, setSum: (each * 4).toLocaleString('en-US'), rows, isEq: mode === 0, isItem: mode === 1,
       knobL: mode === 0 ? '4px' : '50%', eqOn: mode === 0 ? 'true' : 'false', itOn: mode === 1 ? 'true' : 'false',
       eq: () => this.setState({ mode: 0 }), item: () => this.setState({ mode: 1 }),
       people, chips,
@@ -215,7 +218,7 @@ class Component extends DCLogic {
       unpaid: !paid, paid, v, via, mine: fmt(A[0]),
       fillW: 'calc(64px + (100% - 64px) * ' + (v / 100) + ')', lblOp: Math.max(.15, 1 - v / 60),
       trW: paid ? '64px' : '350px', trL: paid ? '163px' : '20px', trBg: paid ? '#12A150' : '#0E0E10',
-      slide: (e) => { const x = +e.target.value; if (paid) return; if (x >= 95) { this.setState({ v: 100, paid: true }); this.tm = setTimeout(() => nav && nav('Done', 'blur', null, fmt(A[0])), 2100); } else this.setState({ v: x }); },
+      slide: (e) => { const x = +e.target.value; if (paid) return; if (x >= 95) { this.setState({ v: 100, paid: true }); this.tm = setTimeout(() => nav && nav('Done', 'blur', null, { amount: fmt(A[0]) }), 2100); } else this.setState({ v: x }); },
       back: () => nav && nav('back')
     };
   }

@@ -65,14 +65,16 @@ body{margin:0}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"mv":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { sel: 0, f: 0, n: 0 }; }
   renderVals() {
     const nav = this.props.onNav;
     const go = (s, tr) => () => nav && nav(s, tr);
+    let saved = null; try { saved = JSON.parse(sessionStorage.getItem('roundr.menu')); } catch (e) {}
+    const mix = saved ? saved.sets[1] : { name: 'Mix', price: 549 };
     const D = [
-      { name: 'Uling Samgyupsal', w: 8, price: '₱549', x: 190, y: 330, brand: 'b-uling', t: 'u', fs: '22px', fss: '14px', src: './assets/3e784a34e9748952e6d78451dc6abcb9.jpg', alt: 'Marbled beef on the grill' },
+      { name: 'Uling Samgyupsal', w: 8, price: '₱' + mix.price.toLocaleString('en-US'), x: 190, y: 330, brand: 'b-uling', t: 'u', fs: '22px', fss: '14px', src: './assets/3e784a34e9748952e6d78451dc6abcb9.jpg', alt: 'Marbled beef on the grill' },
       { name: 'Pakpak Wings', w: 14, price: '₱399', x: 270, y: 236, brand: 'b-pakpak', t: 'pk', fs: '13px', fss: '9px', src: './assets/562eaedbd1c2cbd7ba7be453376470ca.jpg', alt: 'Glazed wings' },
       { name: 'Sabaw Hotpot', w: 22, price: '₱629', x: 68, y: 190, brand: 'b-sabaw', t: 'S', fs: '22px', fss: '14px', src: './assets/78b1febefb1ac8fc2aa40b751b5b4f78.jpg', alt: 'Hot pot' },
       { name: 'Kanto Grill', w: 5, price: '₱349', x: 78, y: 500, brand: 'b-kanto', t: 'K', fs: '18px', fss: '12px', src: './assets/772f58e22626e8f5460d6b8a622a9c3b.jpg', alt: 'Pork ribs on the grill' },

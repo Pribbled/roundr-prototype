@@ -20,29 +20,45 @@ body{margin:0}
   <sc-for list="{{slots}}" as="s" hint-placeholder-count="2">
     <div class="{{s.cls}}" style="display: {{s.display}}">
       <sc-if value="{{s.Floor}}" hint-placeholder-val="{{ false }}"><dc-import name="Floor" ticks="{{ticks}}" seats="{{seats}}" on-seat="{{seat}}" hint-size="390px,844px"></dc-import></sc-if>
-      <sc-if value="{{s.Kitchen}}" hint-placeholder-val="{{ false }}"><dc-import name="Kitchen" stock="{{stock}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Kitchen}}" hint-placeholder-val="{{ false }}"><dc-import name="Kitchen" stock="{{stock}}" tickets="{{tickets}}" bumps="{{bumps}}" prep="{{prep}}" on-bump="{{bump}}" on-prep="{{prepDone}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.MenuEdit}}" hint-placeholder-val="{{ false }}"><dc-import name="MenuEdit" menu="{{menu}}" stock="{{stock}}" on-menu="{{setMenu}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Inventory}}" hint-placeholder-val="{{ false }}"><dc-import name="Inventory" stock="{{stock}}" order="{{order}}" on-stock="{{setStock}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Analytics}}" hint-placeholder-val="{{ false }}"><dc-import name="Analytics" hint-size="390px,844px"></dc-import></sc-if>
     </div>
   </sc-for>
 
   <nav aria-label="Restaurant" style="position: absolute; left: 20px; right: 20px; bottom: 26px; height: 64px; border-radius: 999px; background: rgba(14,14,16,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; padding: 6px; z-index: 20">
-    <span style="position: absolute; top: 6px; left: 6px; width: 84.5px; height: 52px; border-radius: 999px; background: #FF4A1C; transform: translateX({{tabX}}); transition: transform .55s cubic-bezier(.32,1.42,.5,1)"></span>
+    <span style="position: absolute; top: 6px; left: 6px; width: 67.6px; height: 52px; border-radius: 999px; background: #FF4A1C; transform: translateX({{tabX}}); transition: transform .55s cubic-bezier(.32,1.42,.5,1)"></span>
     <button type="button" onClick="{{t0}}" aria-current="{{on0}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c0}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="7" cy="7" r="3.5"></circle><circle cx="17" cy="7" r="3.5"></circle><circle cx="7" cy="17" r="3.5"></circle><circle cx="17" cy="17" r="3.5"></circle></svg>Floor</button>
     <button type="button" onClick="{{t1}}" aria-current="{{on1}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c1}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14a4 4 0 1 1 1-7.9 5 5 0 0 1 10 0A4 4 0 1 1 18 14v6H6z"></path><path d="M6 17h12"></path></svg>Kitchen</button>
-    <button type="button" onClick="{{t2}}" aria-current="{{on2}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c2}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>Inventory</button>
-    <button type="button" onClick="{{t3}}" aria-current="{{on3}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c3}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"></path></svg>Analytics</button>
+    <button type="button" onClick="{{t2}}" aria-current="{{on2}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c2}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"></path><path d="M9.5 8h5M9.5 12h5M9.5 16h3"></path></svg>Menu</button>
+    <button type="button" onClick="{{t3}}" aria-current="{{on3}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c3}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>Inventory</button>
+    <button type="button" onClick="{{t4}}" aria-current="{{on4}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c4}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"></path></svg>Analytics</button>
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["Floor","Kitchen","Inventory","Analytics"],"default":"Floor"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["Floor","Kitchen","MenuEdit","Inventory","Analytics"],"default":"Floor"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(p) {
     super(p);
     // Restaurant.dc.html?start=Kitchen opens on that tab.
     const want = new URLSearchParams(location.search).get('start') || (p && p.start);
-    const st = ['Floor', 'Kitchen', 'Inventory', 'Analytics'].indexOf(want) >= 0 ? want : 'Floor';
-    this.state = { a: { s: st, cls: 'layer' }, b: { s: null, cls: 'layer' }, active: 'a', tab: st, ticks: 0, seats: [], order: null, stock: [
+    const st = ['Floor', 'Kitchen', 'MenuEdit', 'Inventory', 'Analytics'].indexOf(want) >= 0 ? want : 'Floor';
+    this.state = { a: { s: st, cls: 'layer' }, b: { s: null, cls: 'layer' }, active: 'a', tab: st, ticks: 0, seats: [], order: null, bumps: 0, prep: 0, tickets: this.sample().slice(0, 3), menu: {
+      dishes: [
+        { id: 'samgyup', name: 'Samgyup', kcal: 780, src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', bg: '#FFE3D6', plate: true, stock: 'pork', kg: 0.15, g: 150, base: 780, fat: 80, pro: 14, carb: 0, on: true },
+        { id: 'woo', name: 'Woo beef', kcal: 640, src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', bg: '#FFF1C2', plate: true, stock: 'beef', kg: 0.15, g: 150, base: 640, fat: 56, pro: 34, carb: 0, on: true },
+        { id: 'spicy', name: 'Spicy pork', kcal: 520, src: './assets/2a779c209478a86814ff508a40c871b7.jpg', bg: '#FFE3D6', plate: true, stock: 'pork', kg: 0.15, g: 150, base: 520, fat: 36, pro: 32, carb: 17, on: true },
+        { id: 'bulgogi', name: 'Bulgogi', kcal: 480, src: './assets/0bbc52db76372e0ae7cd66300a1668b7.jpg', bg: '#E9E3FF', plate: true, stock: 'beef', kg: 0.15, g: 150, base: 480, fat: 26, pro: 36, carb: 26, on: true },
+        { id: 'wraps', name: 'Wraps', kcal: 210, src: './assets/59636cfb8761443088a603d8af171d8a.jpg', bg: '#DDF3E4', plate: false, stock: 'lettuce', kg: 0.1, g: 100, base: 210, fat: 10, pro: 12, carb: 18, on: true },
+        { id: 'pancake', name: 'Pancake', kcal: 290, src: './assets/012a7415ddeea75252fd36a80fc605d9.jpg', bg: '#DCEBFF', plate: false, stock: 'pancake', kg: 0.12, g: 120, base: 290, fat: 14, pro: 8, carb: 33, on: true }
+      ],
+      sets: [
+        { id: 'pork', name: 'Pork', price: 449, src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg' },
+        { id: 'mix', name: 'Mix', price: 549, src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg' },
+        { id: 'premium', name: 'Premium', price: 699, src: './assets/3e784a34e9748952e6d78451dc6abcb9.jpg' }
+      ]
+    }, stock: [
       { id: 'pork', name: 'Pork', src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', left: 4.6, used: 1.4, low: 2 },
       { id: 'beef', name: 'Beef', src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', left: 3.8, used: 1.2, low: 1.5 },
       { id: 'chicken', name: 'Chicken', src: './assets/562eaedbd1c2cbd7ba7be453376470ca.jpg', left: 2.9, used: 1.1, low: 1.5 },
@@ -52,6 +68,18 @@ class Component extends DCLogic {
     this.seen = 0;
     this.seat = (no) => this.setState({ seats: this.state.seats.concat([no]) });
     this.setStock = (stock) => this.setState({ stock });
+    // Saved so the diner app in this browser tab shows the same menu.
+    this.setMenu = (menu) => { this.setState({ menu }); try { sessionStorage.setItem('roundr.menu', JSON.stringify(menu)); } catch (e) {} };
+    this.bump = (k) => this.setState({ bumps: this.state.bumps + 1, tickets: this.state.tickets.filter((x, i) => i !== k) });
+    this.prepDone = (task) => this.setState({ prep: this.state.prep + 1, stock: this.state.stock.map((s) => s.id === task.id ? Object.assign({}, s, { left: Math.round((s.left + task.kg) * 100) / 100 }) : s) });
+  }
+  sample() {
+    return [
+      { label: 'T7 · R2', pics: ['./assets/2a779c209478a86814ff508a40c871b7.jpg', './assets/59636cfb8761443088a603d8af171d8a.jpg'] },
+      { label: 'T3 · R5', pics: ['./assets/562eaedbd1c2cbd7ba7be453376470ca.jpg', './assets/c0c058107b25e05ea66b7f9771971db7.jpg'] },
+      { label: 'T9 · R1', pics: ['./assets/c0c058107b25e05ea66b7f9771971db7.jpg', './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg'] },
+      { label: 'T4 · R3', pics: ['./assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', './assets/59636cfb8761443088a603d8af171d8a.jpg'] }
+    ];
   }
   componentDidMount() { this.iv = setInterval(() => this.tick(), 1000); }
   componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tm); }
@@ -62,22 +90,28 @@ class Component extends DCLogic {
   }
   tick() {
     const t = this.state.ticks + 1, u = { ticks: t };
-    let stock = this.state.stock;
+    let stock = this.state.stock, tickets = this.state.tickets;
+    // A new sample ticket when the kitchen is quiet.
+    if (t % 15 === 0 && tickets.length < 3) tickets = tickets.concat([this.sample()[(t / 15) % 4]]);
     // Sample tables: one plate every 10 seconds.
     if (t % 10 === 0) stock = this.eat(stock, [{ pork: .15 }, { beef: .15 }, { lettuce: .1 }, { chicken: .15 }][(t / 10) % 4]);
     // Rounds sent from the diner app in this browser tab.
     let sent = [];
     try { sent = JSON.parse(sessionStorage.getItem('roundr.orders') || '[]'); } catch (e) {}
     while (this.seen < sent.length) {
-      const q = sent[this.seen++], take = {};
+      const q = sent[this.seen++], take = {}, pics = [];
       let plates = 0, kg = 0;
-      [['pork', .15], ['beef', .15], ['pork', .15], ['beef', .15], ['lettuce', .1], ['pancake', .12]].forEach((m, i) => {
-        const n = +q[i] || 0; plates += n; kg += n * m[1]; take[m[0]] = (take[m[0]] || 0) + n * m[1];
+      this.state.menu.dishes.forEach((m) => {
+        const n = +q[m.id] || 0; if (!n) return;
+        plates += n; pics.push(m.src);
+        if (stock.some((k) => k.id === m.stock)) { kg += n * m.kg; take[m.stock] = (take[m.stock] || 0) + n * m.kg; }
       });
+      tickets = tickets.concat([{ label: 'T12 · R4', pics: pics.slice(0, 3) }]);
       stock = this.eat(stock, take);
       u.order = { plates, kg: Math.round(kg * 100) / 100 };
     }
     if (stock !== this.state.stock) u.stock = stock;
+    if (tickets !== this.state.tickets) u.tickets = tickets;
     this.setState(u);
   }
   go(to) {
@@ -98,9 +132,9 @@ class Component extends DCLogic {
     this.old = null; this.setState(u);
   }
   renderVals() {
-    const T = ['Floor', 'Kitchen', 'Inventory', 'Analytics'], S = this.state, at = T.indexOf(S.tab);
+    const T = ['Floor', 'Kitchen', 'MenuEdit', 'Inventory', 'Analytics'], S = this.state, at = T.indexOf(S.tab);
     const mk = (sl) => { const o = { cls: sl.cls, display: sl.s ? 'block' : 'none' }; T.forEach((n) => { o[n] = sl.s === n; }); return o; };
-    const v = { slots: [mk(S.a), mk(S.b)], ticks: S.ticks, seats: S.seats, seat: this.seat, stock: S.stock, setStock: this.setStock, order: S.order, tabX: (at * 84.5) + 'px' };
+    const v = { slots: [mk(S.a), mk(S.b)], ticks: S.ticks, seats: S.seats, seat: this.seat, stock: S.stock, setStock: this.setStock, order: S.order, menu: S.menu, setMenu: this.setMenu, tickets: S.tickets, bumps: S.bumps, prep: S.prep, bump: this.bump, prepDone: this.prepDone, tabX: (at * 67.6) + 'px' };
     T.forEach((n, i) => { v['t' + i] = () => this.go(n); v['c' + i] = i === at ? '#0E0E10' : '#fff'; v['on' + i] = i === at ? 'page' : 'false'; });
     return v;
   }

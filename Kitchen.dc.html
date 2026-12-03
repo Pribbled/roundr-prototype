@@ -23,13 +23,14 @@ body{margin:0}
   </div>
 
   <div style="position: absolute; left: 20px; right: 20px; top: 118px; height: 190px">
+    <sc-if value="{{clear}}" hint-placeholder-val="{{ false }}"><div class="pop" style="height: 84px; border-radius: 999px; background: #DDF3E4; color: #0B6B33; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; font-size: 17px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>All caught up</div></sc-if>
     <sc-for list="{{tickets}}" as="t" hint-placeholder-count="2">
       <div class="{{t.anim}}" style="position: absolute; left: 0; right: 0; top: {{t.y}}; height: 84px; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 22px; transform: scale({{t.sc}}); transition: top .7s cubic-bezier(.32,1.3,.5,1), transform .7s cubic-bezier(.32,1.3,.5,1); z-index: {{t.z}}">
         <span class="n" style="font-size: 18px; width: 92px">{{t.label}}</span>
         <span style="flex: 1; display: flex">
           <sc-for list="{{t.pics}}" as="p" hint-placeholder-count="3"><span style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 3px solid {{t.bg}}; margin-left: {{p.ml}}"><img class="photo" src="{{p.src}}" alt=""></span></sc-for>
         </span>
-        <button type="button" style="height: 60px; padding: 0 20px; border-radius: 999px; border: 0; background: #FF4A1C; color: #0E0E10; font-weight: 800; font-size: 15px; cursor: pointer">Bump</button>
+        <button type="button" class="press" onClick="{{t.bump}}" aria-label="{{t.bumpLabel}}" style="height: 60px; padding: 0 20px; border-radius: 999px; border: 0; background: #FF4A1C; color: #0E0E10; font-weight: 800; font-size: 15px; cursor: pointer">Bump</button>
       </div>
     </sc-for>
   </div>
@@ -46,34 +47,40 @@ body{margin:0}
     </sc-for>
   </div>
 
-  <div class="up" style="--i: 8; position: absolute; left: 20px; right: 20px; bottom: 104px; height: 64px; border-radius: 999px; background: #FFF1C2; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 22px">
-    <span style="flex: 1; font-weight: 800; font-size: 15px">Thaw pork · 3 kg</span>
-    <button type="button" class="btn" style="height: 48px; padding: 0 18px; font-size: 15px">Done</button>
+  <div class="up" style="--i: 8; position: absolute; left: 20px; right: 20px; bottom: 104px; height: 64px; border-radius: 999px; background: {{prepBg}}; color: {{prepC}}; transition: background .4s; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 22px">
+    <span style="flex: 1; font-weight: 800; font-size: 15px">{{prepText}}</span>
+    <sc-if value="{{hasPrep}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{prepDone}}" style="height: 48px; padding: 0 18px; font-size: 15px">Done</button></sc-if>
+    <sc-if value="{{noPrep}}" hint-placeholder-val="{{ false }}"><span class="pop" style="width: 48px; height: 48px; border-radius: 50%; background: #12A150; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"stock":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"stock":{"editor":null},"tickets":{"editor":null},"bumps":{"editor":null},"prep":{"editor":null},"onBump":{"editor":null},"onPrep":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { n: 0 }; }
-  componentDidMount() { this.iv = setInterval(() => this.setState({ n: (this.state.n + 1) % 8 }), 3400); }
-  componentWillUnmount() { clearInterval(this.iv); }
+  constructor(p) {
+    super(p);
+    // Used only when this screen is opened on its own.
+    this.state = { n: 0, prep: 0, tickets: [{ label: 'T7 · R2', pics: ['./assets/2a779c209478a86814ff508a40c871b7.jpg', './assets/59636cfb8761443088a603d8af171d8a.jpg'] }, { label: 'T3 · R5', pics: ['./assets/562eaedbd1c2cbd7ba7be453376470ca.jpg', './assets/c0c058107b25e05ea66b7f9771971db7.jpg'] }, { label: 'T9 · R1', pics: ['./assets/c0c058107b25e05ea66b7f9771971db7.jpg', './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg'] }] };
+  }
   renderVals() {
-    const n = this.state.n;
-    const PH = { pork: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', beef: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', spicy: './assets/2a779c209478a86814ff508a40c871b7.jpg', wrap: './assets/59636cfb8761443088a603d8af171d8a.jpg', chick: './assets/562eaedbd1c2cbd7ba7be453376470ca.jpg' };
-    const POOL = [['T12 · R4', ['pork', 'beef', 'wrap']], ['T7 · R2', ['spicy', 'wrap']], ['T3 · R5', ['chick', 'pork']], ['T9 · R1', ['pork', 'beef']]];
-    const tickets = [0, 1].map((k) => {
-      const t = POOL[(n + 4 - k) % 4];
-      return { label: t[0], pics: t[1].map((p, j) => ({ src: PH[p], ml: j ? '-14px' : '0' })),
-        y: k === 0 ? '0px' : '100px', sc: k === 0 ? 1 : .94, z: k === 0 ? 2 : 1,
-        bg: k === 0 ? '#0E0E10' : '#F4F4F6', fg: k === 0 ? '#fff' : '#0E0E10', anim: k === 0 ? (n % 2 ? 'up' : 'pop') : '' };
-    });
+    const P = this.props, own = !P.onBump;
+    const list = own ? this.state.tickets : P.tickets, n = own ? this.state.n : P.bumps, at = own ? this.state.prep : P.prep;
+    const PH = { pork: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', beef: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', wrap: './assets/59636cfb8761443088a603d8af171d8a.jpg', chick: './assets/562eaedbd1c2cbd7ba7be453376470ca.jpg' };
+    const TASKS = [{ text: 'Thaw pork · 3 kg', id: 'pork', kg: 3 }, { text: 'Thaw beef · 2 kg', id: 'beef', kg: 2 }, { text: 'Wash lettuce · 1 kg', id: 'lettuce', kg: 1 }];
+    const task = TASKS[at];
+    const tickets = list.slice(0, 2).map((t, k) => ({ label: t.label, pics: t.pics.map((src, j) => ({ src, ml: j ? '-14px' : '0' })),
+      y: k === 0 ? '0px' : '100px', sc: k === 0 ? 1 : .94, z: k === 0 ? 2 : 1,
+      bg: k === 0 ? '#0E0E10' : '#F4F4F6', fg: k === 0 ? '#fff' : '#0E0E10', anim: k === 0 ? (n % 2 ? 'up' : 'pop') : '',
+      bumpLabel: 'Bump ' + t.label,
+      bump: () => own ? this.setState({ n: n + 1, tickets: list.filter((x, i) => i !== k) }) : P.onBump(k) }));
     // The restaurant app passes in live stock; on its own, this screen uses samples.
     const live = this.props.stock && this.props.stock.slice(0, 4).map((s, i) => { const r = s.left + s.used > 0 ? s.left / (s.left + s.used) : 0, low = s.left <= s.low;
       return { name: s.name, src: s.src || PH.wrap, i: 3 + i, kg: s.left.toFixed(1) + ' kg', off: (301.6 * (1 - r)).toFixed(1), c: low ? '#FF4A1C' : '#0E0E10', tc: low ? '#B3290A' : '#0E0E10' }; });
     const S = [['Pork', PH.pork, 4.6, 6, .3], ['Beef', PH.beef, 3.8, 5, .15], ['Chicken', PH.chick, 2.9, 4, .15], ['Lettuce', PH.wrap, 1.6, 2.5, .05]];
-    const stock = live || S.map((s, i) => { const left = Math.max(.2, s[2] - s[4] * n), r = left / s[3];
+    const stock = live || S.map((s, i) => { const left = s[2], r = left / s[3];
       return { name: s[0], src: s[1], i: 3 + i, kg: left.toFixed(1) + ' kg', off: (301.6 * (1 - r)).toFixed(1), c: r < .4 ? '#FF4A1C' : '#0E0E10', tc: r < .4 ? '#B3290A' : '#0E0E10' }; });
-    return { tickets, stock, open: (6 + (n % 3)) + ' open' };
+    return { tickets, stock, open: list.length + ' open', clear: list.length === 0,
+      hasPrep: !!task, noPrep: !task, prepText: task ? task.text : 'Prep done', prepBg: task ? '#FFF1C2' : '#DDF3E4', prepC: task ? '#0E0E10' : '#0B6B33',
+      prepDone: () => own ? this.setState({ prep: at + 1 }) : P.onPrep(task) };
   }
 }
 </script>

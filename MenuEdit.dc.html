@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr menu editor</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3 scr">
+  <div style="position: absolute; left: 20px; right: 20px; top: 62px; height: 44px; display: flex; justify-content: space-between; align-items: center">
+    <h1 class="d" style="font-size: 32px"><span class="w"><span style="--i: 1">Menu</span></span></h1>
+    <sc-if value="{{isDishes}}" hint-placeholder-val="{{ true }}"><button type="button" class="ib" onClick="{{add}}" aria-label="Add dish" style="background: #0E0E10; color: #fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 118px; display: flex; padding: 4px; border-radius: 999px; background: #F4F4F6">
+    <span style="position: absolute; top: 4px; bottom: 4px; left: {{knobL}}; width: calc(50% - 4px); border-radius: 999px; background: #0E0E10; transition: left .55s cubic-bezier(.32,1.42,.5,1)"></span>
+    <button type="button" onClick="{{toDishes}}" aria-pressed="{{dOn}}" style="position: relative; flex: 1; height: 40px; border: 0; background: transparent; font-weight: 800; cursor: pointer; color: {{dC}}; transition: color .3s">Dishes</button>
+    <button type="button" onClick="{{toSets}}" aria-pressed="{{sOn}}" style="position: relative; flex: 1; height: 40px; border: 0; background: transparent; font-weight: 800; cursor: pointer; color: {{sC}}; transition: color .3s">Sets</button>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 182px; height: 560px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{isDishes}}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+        <div class="up" style="--i: {{r.i}}; flex: none; height: 82px; border-radius: 30px; background: #F4F4F6; display: flex; align-items: center; padding-right: 14px">
+          <button type="button" class="press" onClick="{{r.edit}}" aria-label="{{r.editLabel}}" style="flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; display: flex; align-items: center; gap: 14px; padding: 0 10px 0 14px; text-align: left">
+            <span style="width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: none; opacity: {{r.op}}; transition: opacity .3s"><img class="photo" src="{{r.src}}" alt=""></span>
+            <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="display: block; font-size: 12px; font-weight: 700; color: {{r.subC}}; margin-top: 3px">{{r.sub}}</span></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A6A72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg>
+          </button>
+          <button type="button" role="switch" onClick="{{r.flip}}" aria-checked="{{r.on}}" aria-label="{{r.flipLabel}}" style="position: relative; width: 56px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; flex: none"><span style="position: absolute; left: 0; right: 0; top: 6px; height: 32px; border-radius: 999px; background: {{r.swBg}}; transition: background .3s"></span><span style="position: absolute; top: 9px; left: {{r.swL}}; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); transition: left .4s cubic-bezier(.32,1.42,.5,1)"></span></button>
+        </div>
+      </sc-for>
+      <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div class="fade" style="padding: 40px 0; text-align: center; font-weight: 800; color: #6A6A72">No dishes yet. Tap + to add one.</div></sc-if>
+    </sc-if>
+    <sc-if value="{{isSets}}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{setRows}}" as="r" hint-placeholder-count="3">
+        <button type="button" class="up press" onClick="{{r.edit}}" aria-label="{{r.editLabel}}" style="--i: {{r.i}}; flex: none; width: 100%; height: 88px; border: 0; border-radius: 30px; background: {{r.bg}}; display: flex; align-items: center; gap: 14px; padding: 0 18px 0 14px; text-align: left">
+          <span style="width: 60px; height: 60px; border-radius: 50%; overflow: hidden; flex: none"><img class="photo" src="{{r.src}}" alt=""></span>
+          <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 800; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="display: block; font-size: 12px; font-weight: 700; color: #3C3C43; margin-top: 3px">per person</span></span>
+          <span class="n" style="font-size: 20px">{{r.price}}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C3C43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 20l1-4L16 5l3 3L8 19z"></path></svg>
+        </button>
+      </sc-for>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="fade" onClick="{{close}}" aria-label="Close" style="position: absolute; inset: 0; border: 0; background: rgba(14,14,16,.35); z-index: 25; cursor: pointer"></button>
+    <div class="up" role="dialog" aria-label="{{title}}" style="position: absolute; left: 14px; right: 14px; bottom: 104px; border-radius: 34px; background: #fff; padding: 22px 18px 18px; z-index: 26; box-shadow: 0 30px 60px -20px rgba(14,14,16,.5); display: flex; flex-direction: column; gap: 14px">
+      <div class="d" style="font-size: 24px">{{title}}</div>
+      <label style="display: block"><span class="sm" style="display: block; margin: 0 0 6px 4px">Name</span><input type="text" value="{{fName}}" onChange="{{setName}}" maxlength="16" placeholder="Name" style="width: 100%; height: 50px; border: 0; border-radius: 999px; background: #F4F4F6; padding: 0 20px; font-family: inherit; font-weight: 700; font-size: 16px; color: #0E0E10"></label>
+      <sc-if value="{{fDish}}" hint-placeholder-val="{{ true }}">
+        <div><span class="sm" style="display: block; margin: 0 0 6px 4px">Photo</span>
+          <div style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 3px">
+            <sc-for list="{{photos}}" as="p" hint-placeholder-count="8"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" aria-label="{{p.label}}" style="width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 0; padding: 0; flex: none; cursor: pointer; box-shadow: {{p.ring}}; transition: box-shadow .3s"><img class="photo" src="{{p.src}}" alt=""></button></sc-for>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 800; font-size: 15px; padding-left: 4px">Calories</span>
+          <span style="display: flex; align-items: center; height: 48px; border-radius: 999px; background: #F4F4F6">
+            <button type="button" onClick="{{kcalDec}}" aria-label="Fewer calories" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer">−</button>
+            <span class="n" style="width: 84px; text-align: center; font-size: 14px">{{fKcal}} kcal</span>
+            <button type="button" onClick="{{kcalInc}}" aria-label="More calories" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer">+</button>
+          </span>
+        </div>
+        <div><span class="sm" style="display: block; margin: 0 0 6px 4px">Takes from inventory</span>
+          <div style="display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none">
+            <sc-for list="{{uses}}" as="u" hint-placeholder-count="5"><button type="button" class="{{u.cls}}" onClick="{{u.pick}}" aria-pressed="{{u.on}}" style="flex: none; height: 44px">{{u.name}}</button></sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{fSet}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 800; font-size: 15px; padding-left: 4px">Price</span>
+          <span style="display: flex; align-items: center; height: 48px; border-radius: 999px; background: #F4F4F6">
+            <button type="button" onClick="{{priceDec}}" aria-label="Lower price" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer">−</button>
+            <span class="n" style="width: 84px; text-align: center; font-size: 15px">₱{{fPrice}}</span>
+            <button type="button" onClick="{{priceInc}}" aria-label="Higher price" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 20px; font-weight: 700; cursor: pointer">+</button>
+          </span>
+        </div>
+      </sc-if>
+      <div style="display: flex; gap: 10px">
+        <sc-if value="{{canRemove}}" hint-placeholder-val="{{ false }}"><button type="button" class="ib" onClick="{{remove}}" aria-label="Remove dish" style="width: 56px; height: 56px; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3290A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button></sc-if>
+        <button type="button" class="btn" onClick="{{save}}" style="flex: 1">Save</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"menu":{"editor":null},"stock":{"editor":null},"onMenu":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    // Sample menu, used only when this screen is opened on its own.
+    this.state = { tab: 0, f: null, menu: {
+      dishes: [{ id: 'samgyup', name: 'Samgyup', kcal: 780, src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', stock: 'pork', on: true }],
+      sets: [{ id: 'mix', name: 'Mix', price: 549, src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg' }]
+    } };
+  }
+  renderVals() {
+    const menu = this.props.menu || this.state.menu, stock = this.props.stock || [{ id: 'pork', name: 'Pork' }];
+    const put = (part) => { const m = Object.assign({}, menu, part); this.props.onMenu ? this.props.onMenu(m) : this.setState({ menu: m }); };
+    const f = this.state.f || {}, dishes = menu.dishes, sets = menu.sets, tab = this.state.tab;
+    const set = (o) => this.setState({ f: Object.assign({}, f, o) });
+    const close = () => this.setState({ f: null });
+    const PH = ['c0c058107b25e05ea66b7f9771971db7', 'bb18e7e2af99dd51135ec8dd0a6a31f4', '2a779c209478a86814ff508a40c871b7', '0bbc52db76372e0ae7cd66300a1668b7', '59636cfb8761443088a603d8af171d8a', '012a7415ddeea75252fd36a80fc605d9', '562eaedbd1c2cbd7ba7be453376470ca', '3e784a34e9748952e6d78451dc6abcb9'].map((h) => './assets/' + h + '.jpg');
+    const BG = ['#FFE3D6', '#FFF1C2', '#FFE3D6', '#E9E3FF', '#DDF3E4', '#DCEBFF'];
+    const nameOf = (id) => { const s = stock.find((x) => x.id === id); return s ? s.name : ''; };
+    return {
+      isDishes: tab === 0, isSets: tab === 1, knobL: tab === 0 ? '4px' : '50%',
+      dOn: tab === 0 ? 'true' : 'false', sOn: tab === 1 ? 'true' : 'false', dC: tab === 0 ? '#fff' : '#0E0E10', sC: tab === 1 ? '#fff' : '#0E0E10',
+      toDishes: () => this.setState({ tab: 0 }), toSets: () => this.setState({ tab: 1 }),
+      none: dishes.length === 0,
+      rows: dishes.map((d, i) => ({ name: d.name, src: d.src, i: 2 + i, op: d.on ? 1 : .4, on: d.on ? 'true' : 'false',
+        sub: d.on ? d.kcal + ' kcal' + (nameOf(d.stock) ? ' · ' + nameOf(d.stock) : '') : 'Sold out', subC: d.on ? '#6A6A72' : '#B3290A',
+        swBg: d.on ? '#12A150' : '#C9C9D1', swL: d.on ? '27px' : '3px', editLabel: 'Edit ' + d.name, flipLabel: d.name + ' available',
+        edit: () => this.setState({ f: { kind: 'dish', id: d.id, name: d.name, kcal: d.kcal, src: d.src, stock: d.stock } }),
+        flip: () => put({ dishes: dishes.map((x) => x.id === d.id ? Object.assign({}, x, { on: !x.on }) : x) }) })),
+      setRows: sets.map((s, i) => ({ name: s.name, src: s.src, price: '₱' + s.price.toLocaleString('en-US'), i: 2 + i, bg: BG[(i + 3) % 6], editLabel: 'Edit ' + s.name + ' set',
+        edit: () => this.setState({ f: { kind: 'set', id: s.id, name: s.name, price: s.price } }) })),
+      open: !!this.state.f, close, fDish: f.kind === 'dish', fSet: f.kind === 'set', canRemove: f.kind === 'dish' && !!f.id,
+      title: f.kind === 'set' ? 'Edit set' : f.id ? 'Edit dish' : 'New dish',
+      fName: f.name || '', fKcal: f.kcal || 0, fPrice: (f.price || 0).toLocaleString('en-US'),
+      setName: (e) => set({ name: e.target.value }),
+      kcalDec: () => set({ kcal: Math.max(10, f.kcal - 10) }), kcalInc: () => set({ kcal: Math.min(2000, f.kcal + 10) }),
+      priceDec: () => set({ price: Math.max(10, f.price - 10) }), priceInc: () => set({ price: Math.min(5000, f.price + 10) }),
+      photos: PH.map((src, i) => ({ src, label: 'Photo ' + (i + 1), on: src === f.src ? 'true' : 'false', ring: src === f.src ? '0 0 0 3px #FF4A1C' : 'none', pick: () => set({ src }) })),
+      uses: [{ id: '', name: 'None' }].concat(stock).map((s) => { const on = s.id === (nameOf(f.stock) ? f.stock : ''); return { name: s.name, on: on ? 'true' : 'false', cls: on ? 'pill on' : 'pill', pick: () => set({ stock: s.id }) }; }),
+      add: () => this.setState({ f: { kind: 'dish', id: null, name: '', kcal: 300, src: PH[6], stock: '' } }),
+      remove: () => { put({ dishes: dishes.filter((d) => d.id !== f.id) }); close(); },
+      save: () => {
+        const name = f.name.trim(); if (!name) return;
+        if (f.kind === 'set') put({ sets: sets.map((s) => s.id === f.id ? Object.assign({}, s, { name, price: f.price }) : s) });
+        else if (f.id) put({ dishes: dishes.map((d) => d.id === f.id ? Object.assign({}, d, { name, kcal: f.kcal, src: f.src, stock: f.stock }) : d) });
+        else put({ dishes: dishes.concat([{ id: 'new' + Date.now(), name, kcal: f.kcal, src: f.src, stock: f.stock, kg: .15, g: 150, plate: true, bg: BG[dishes.length % 6], on: true }]) });
+        close();
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

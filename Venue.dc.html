@@ -73,14 +73,15 @@ body{margin:0}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"mv":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { set: 1, pax: 4, saved: false, morph: 0 }; }
   componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3); }
   renderVals() {
     const nav = this.props.onNav;
-    const S = [['Pork', 449, './assets/c0c058107b25e05ea66b7f9771971db7.jpg'], ['Mix', 549, './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg'], ['Premium', 699, './assets/3e784a34e9748952e6d78451dc6abcb9.jpg']];
-    const sets = S.map((s, i) => { const on = i === this.state.set; return { name: s[0], price: '₱' + s[1], src: s[2], on: on ? 'true' : 'false',
+    let saved = null; try { saved = JSON.parse(sessionStorage.getItem('roundr.menu')); } catch (e) {}
+    const S = saved ? saved.sets.map((s) => [s.name, s.price, s.src]) : [['Pork', 449, './assets/c0c058107b25e05ea66b7f9771971db7.jpg'], ['Mix', 549, './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg'], ['Premium', 699, './assets/3e784a34e9748952e6d78451dc6abcb9.jpg']];
+    const sets = S.map((s, i) => { const on = i === this.state.set; return { name: s[0], price: '₱' + s[1].toLocaleString('en-US'), src: s[2], on: on ? 'true' : 'false',
       bg: on ? '#0E0E10' : '#F4F4F6', fg: on ? '#fff' : '#0E0E10', sc: on ? 1.12 : 1, pick: () => this.setState({ set: i }) }; });
     const pax = this.state.pax, m = this.state.morph, sv = this.state.saved;
     const C = ['#FF4A1C', '#FFF1C2', '#DDF3E4', '#E9E3FF', '#DCEBFF', '#FFE3D6', '#0E0E10', '#D9D9DF'];

@@ -45,14 +45,14 @@
 </nav>
 <script>
   const $ = (id) => document.getElementById(id);
-  const RESTO = ['Floor', 'Kitchen', 'Inventory', 'Analytics'];
+  const RESTO = ['Floor', 'Kitchen', 'MenuEdit', 'Inventory', 'Analytics'];
   const frames = { diner: $('diner'), resto: $('resto') };
   const shown = { diner: null, resto: null }; // the screen loaded on each side
   let side;
 
-  // Diner orders reach the restaurant through this list. Each visit starts empty.
-  const clearOrders = () => { try { sessionStorage.removeItem('roundr.orders'); } catch (e) {} };
-  clearOrders();
+  // The two sides share orders and menu edits here. Each visit starts fresh.
+  const clearShared = () => { try { sessionStorage.removeItem('roundr.orders'); sessionStorage.removeItem('roundr.menu'); } catch (e) {} };
+  clearShared();
 
   // replace() keeps the browser's Back button from stepping through reloads.
   function load(which, name) {
@@ -81,7 +81,7 @@
 
   document.querySelectorAll('[data-side]').forEach((b) => b.onclick = () =>
     show(b.dataset.side, b.dataset.side === 'resto' ? shown.resto || 'Floor' : 'Prototype'));
-  $('restart').onclick = () => { if (side === 'resto') clearOrders(); load(side, shown[side]); };
+  $('restart').onclick = () => { if (side === 'resto') clearShared(); load(side, shown[side]); };
   addEventListener('resize', fit);
 
   // index.html?screen=Home opens one screen; otherwise the full prototype.
