@@ -31,7 +31,7 @@ body{margin:0}
       <sc-if value="{{s.Intake}}" hint-placeholder-val="{{ false }}"><dc-import name="Intake" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Call}}" hint-placeholder-val="{{ false }}"><dc-import name="Call" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
       <sc-if value="{{s.Bill}}" hint-placeholder-val="{{ false }}"><dc-import name="Bill" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
-      <sc-if value="{{s.Done}}" hint-placeholder-val="{{ false }}"><dc-import name="Done" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Done}}" hint-placeholder-val="{{ false }}"><dc-import name="Done" on-nav="{{nav}}" amount="{{paidAmt}}" hint-size="390px,844px"></dc-import></sc-if>
     </div>
   </sc-for>
 
@@ -72,7 +72,7 @@ body{margin:0}
           <span class="pop" style="width: 46px; height: 46px; border-radius: 50%; background: #12A150; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" d="M5 12l5 5 9-10" style="--len: 24; stroke-dasharray: 24; --d: .2s"></path></svg></span>
           <span class="n" style="font-size: 19px">Paid</span>
         </span>
-        <span class="n" style="font-size: 22px">₱598.50</span>
+        <span class="n" style="font-size: 22px">{{paidAmt}}</span>
       </span>
     </sc-if>
   </button>
@@ -84,7 +84,7 @@ class Component extends DCLogic {
     super(p);
     const st = (p && p.start) || 'Splash';
     this.state = { a: { s: st, cls: 'layer' }, b: { s: null, cls: 'layer' }, active: 'a', hist: [{ s: st, tr: 'blur' }],
-      mode: 'off', big: false, ahead: 3, left: 52 * 60 + 18 };
+      mode: 'off', big: false, ahead: 3, left: 52 * 60 + 18, paidAmt: '₱598.50' };
     this.nav = this.nav.bind(this);
   }
   componentDidMount() { this.enter(this.state.a.s); }
@@ -114,7 +114,8 @@ class Component extends DCLogic {
       if (s === 'Home' || s === 'Splash') { clearInterval(this.qi); this.qi = null; clearInterval(this.ci); this.ci = null; this.setState({ ahead: 3, left: 52 * 60 + 18 }); }
     }
   }
-  nav(to, tr, rect) {
+  nav(to, tr, rect, amount) {
+    if (amount) this.setState({ paidAmt: amount });
     if (this.tm) { clearTimeout(this.tm); this.finish(); }
     let hist = this.state.hist.slice();
     let t = tr || 'push';
@@ -170,7 +171,7 @@ class Component extends DCLogic {
       label: m === 'queue' ? 'Queue B-27' : m === 'timer' ? 'Time left' : 'Roundr'
     };
     return {
-      slots: [mk(this.state.a), mk(this.state.b)], nav: this.nav, isl,
+      slots: [mk(this.state.a), mk(this.state.b)], nav: this.nav, isl, paidAmt: this.state.paidAmt,
       ahead: this.state.ahead, left: L, clock: pad(Math.floor(L / 60)) + ':' + pad(L % 60),
       tapIsland: () => { if (m === 'queue' || m === 'timer') this.flash(2200); }
     };

@@ -8,7 +8,7 @@ Live site: add your GitHub Pages link here
 
 - `index.html` opens the clickable prototype. Use the bar at the bottom to switch between the diner and restaurant sides.
 - `screens.html` shows every screen, including the restaurant side.
-- `*.dc.html` are the screens, exported from Claude Design.
+- `*.dc.html` are the screens, made in Claude Design and edited since. `Prototype.dc.html` runs the diner side and `Restaurant.dc.html` runs the restaurant side.
 - `r3.css` holds the colors, layout and animations.
 - `assets/` holds the photos and logo files.
 - `_runtime/` runs the screens in a browser. Do not edit or rename it.

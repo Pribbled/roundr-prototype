@@ -127,7 +127,7 @@ class Component extends DCLogic {
       stack: stackSrc.slice(-3).map((s, k) => ({ src: s, ml: k === 0 ? '0' : '-16px' })),
       count: count + ' plates', even: n % 2 === 0, odd: n % 2 === 1,
       open: !sent, sent, trayW: sent ? '64px' : '350px', trayL: sent ? '163px' : '20px', trayBg: sent ? '#12A150' : '#0E0E10',
-      send: () => { if (count === 0) return; this.setState({ sent: true, review: false }); this.tm = setTimeout(() => { if (nav) nav('back'); else this.tm2 = setTimeout(() => this.setState({ sent: false }), 600); }, 1500); },
+      send: () => { if (count === 0) return; this.setState({ sent: true, review: false }); if (nav) try { sessionStorage.setItem('roundr.orders', JSON.stringify(JSON.parse(sessionStorage.getItem('roundr.orders') || '[]').concat([q]))); } catch (e) {} this.tm = setTimeout(() => { if (nav) nav('back'); else this.tm2 = setTimeout(() => this.setState({ sent: false }), 600); }, 1500); },
       back: () => nav && nav('back')
     };
   }

@@ -34,9 +34,9 @@ body{margin:0}
     </sc-for>
   </div>
 
-  <div style="position: absolute; left: 20px; right: 20px; top: 330px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+  <div style="position: absolute; left: 20px; right: 20px; top: 322px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
     <sc-for list="{{stock}}" as="s" hint-placeholder-count="4">
-      <div class="pop" style="--i: {{s.i}}; border-radius: 30px; background: #F4F4F6; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+      <div class="pop" style="--i: {{s.i}}; border-radius: 30px; background: #F4F4F6; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px">
         <span style="position: relative; width: 104px; height: 104px">
           <svg viewBox="0 0 104 104" width="104" height="104" aria-hidden="true" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="52" cy="52" r="48" fill="none" stroke="#E2E2E8" stroke-width="7"></circle><circle cx="52" cy="52" r="48" fill="none" stroke="{{s.c}}" stroke-width="7" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="{{s.off}}" style="transition: stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)"></circle></svg>
           <span style="position: absolute; inset: 12px; border-radius: 50%; overflow: hidden"><img class="photo" src="{{s.src}}" alt="{{s.name}}"></span>
@@ -46,13 +46,13 @@ body{margin:0}
     </sc-for>
   </div>
 
-  <div class="up" style="--i: 8; position: absolute; left: 20px; right: 20px; bottom: 30px; height: 64px; border-radius: 999px; background: #FFF1C2; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 22px">
+  <div class="up" style="--i: 8; position: absolute; left: 20px; right: 20px; bottom: 104px; height: 64px; border-radius: 999px; background: #FFF1C2; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 22px">
     <span style="flex: 1; font-weight: 800; font-size: 15px">Thaw pork · 3 kg</span>
     <button type="button" class="btn" style="height: 48px; padding: 0 18px; font-size: 15px">Done</button>
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"stock":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { n: 0 }; }
   componentDidMount() { this.iv = setInterval(() => this.setState({ n: (this.state.n + 1) % 8 }), 3400); }
@@ -67,8 +67,11 @@ class Component extends DCLogic {
         y: k === 0 ? '0px' : '100px', sc: k === 0 ? 1 : .94, z: k === 0 ? 2 : 1,
         bg: k === 0 ? '#0E0E10' : '#F4F4F6', fg: k === 0 ? '#fff' : '#0E0E10', anim: k === 0 ? (n % 2 ? 'up' : 'pop') : '' };
     });
+    // The restaurant app passes in live stock; on its own, this screen uses samples.
+    const live = this.props.stock && this.props.stock.slice(0, 4).map((s, i) => { const r = s.left + s.used > 0 ? s.left / (s.left + s.used) : 0, low = s.left <= s.low;
+      return { name: s.name, src: s.src || PH.wrap, i: 3 + i, kg: s.left.toFixed(1) + ' kg', off: (301.6 * (1 - r)).toFixed(1), c: low ? '#FF4A1C' : '#0E0E10', tc: low ? '#B3290A' : '#0E0E10' }; });
     const S = [['Pork', PH.pork, 4.6, 6, .3], ['Beef', PH.beef, 3.8, 5, .15], ['Chicken', PH.chick, 2.9, 4, .15], ['Lettuce', PH.wrap, 1.6, 2.5, .05]];
-    const stock = S.map((s, i) => { const left = Math.max(.2, s[2] - s[4] * n), r = left / s[3];
+    const stock = live || S.map((s, i) => { const left = Math.max(.2, s[2] - s[4] * n), r = left / s[3];
       return { name: s[0], src: s[1], i: 3 + i, kg: left.toFixed(1) + ' kg', off: (301.6 * (1 - r)).toFixed(1), c: r < .4 ? '#FF4A1C' : '#0E0E10', tc: r < .4 ? '#B3290A' : '#0E0E10' }; });
     return { tickets, stock, open: (6 + (n % 3)) + ' open' };
   }

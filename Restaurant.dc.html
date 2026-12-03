@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roundr restaurant</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./r3.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="r3" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #fff">
+  <sc-for list="{{slots}}" as="s" hint-placeholder-count="2">
+    <div class="{{s.cls}}" style="display: {{s.display}}">
+      <sc-if value="{{s.Floor}}" hint-placeholder-val="{{ false }}"><dc-import name="Floor" ticks="{{ticks}}" seats="{{seats}}" on-seat="{{seat}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Kitchen}}" hint-placeholder-val="{{ false }}"><dc-import name="Kitchen" stock="{{stock}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Inventory}}" hint-placeholder-val="{{ false }}"><dc-import name="Inventory" stock="{{stock}}" order="{{order}}" on-stock="{{setStock}}" hint-size="390px,844px"></dc-import></sc-if>
+      <sc-if value="{{s.Analytics}}" hint-placeholder-val="{{ false }}"><dc-import name="Analytics" hint-size="390px,844px"></dc-import></sc-if>
+    </div>
+  </sc-for>
+
+  <nav aria-label="Restaurant" style="position: absolute; left: 20px; right: 20px; bottom: 26px; height: 64px; border-radius: 999px; background: rgba(14,14,16,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; padding: 6px; z-index: 20">
+    <span style="position: absolute; top: 6px; left: 6px; width: 84.5px; height: 52px; border-radius: 999px; background: #FF4A1C; transform: translateX({{tabX}}); transition: transform .55s cubic-bezier(.32,1.42,.5,1)"></span>
+    <button type="button" onClick="{{t0}}" aria-current="{{on0}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c0}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="7" cy="7" r="3.5"></circle><circle cx="17" cy="7" r="3.5"></circle><circle cx="7" cy="17" r="3.5"></circle><circle cx="17" cy="17" r="3.5"></circle></svg>Floor</button>
+    <button type="button" onClick="{{t1}}" aria-current="{{on1}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c1}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14a4 4 0 1 1 1-7.9 5 5 0 0 1 10 0A4 4 0 1 1 18 14v6H6z"></path><path d="M6 17h12"></path></svg>Kitchen</button>
+    <button type="button" onClick="{{t2}}" aria-current="{{on2}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c2}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>Inventory</button>
+    <button type="button" onClick="{{t3}}" aria-current="{{on3}}" style="position: relative; flex: 1; height: 52px; border: 0; background: transparent; color: {{c3}}; transition: color .3s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: 11px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"></path></svg>Analytics</button>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["Floor","Kitchen","Inventory","Analytics"],"default":"Floor"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    // Restaurant.dc.html?start=Kitchen opens on that tab.
+    const want = new URLSearchParams(location.search).get('start') || (p && p.start);
+    const st = ['Floor', 'Kitchen', 'Inventory', 'Analytics'].indexOf(want) >= 0 ? want : 'Floor';
+    this.state = { a: { s: st, cls: 'layer' }, b: { s: null, cls: 'layer' }, active: 'a', tab: st, ticks: 0, seats: [], order: null, stock: [
+      { id: 'pork', name: 'Pork', src: './assets/c0c058107b25e05ea66b7f9771971db7.jpg', left: 4.6, used: 1.4, low: 2 },
+      { id: 'beef', name: 'Beef', src: './assets/bb18e7e2af99dd51135ec8dd0a6a31f4.jpg', left: 3.8, used: 1.2, low: 1.5 },
+      { id: 'chicken', name: 'Chicken', src: './assets/562eaedbd1c2cbd7ba7be453376470ca.jpg', left: 2.9, used: 1.1, low: 1.5 },
+      { id: 'lettuce', name: 'Lettuce', src: './assets/59636cfb8761443088a603d8af171d8a.jpg', left: 1.6, used: 0.9, low: 1 },
+      { id: 'pancake', name: 'Pancake mix', src: './assets/012a7415ddeea75252fd36a80fc605d9.jpg', left: 0.7, used: 1.3, low: 0.8 }
+    ] };
+    this.seen = 0;
+    this.seat = (no) => this.setState({ seats: this.state.seats.concat([no]) });
+    this.setStock = (stock) => this.setState({ stock });
+  }
+  componentDidMount() { this.iv = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tm); }
+  // Takes what diners ate out of stock. take = { pork: 0.3, ... } in kg.
+  eat(stock, take) {
+    const r = (x) => Math.round(x * 100) / 100;
+    return stock.map((k) => { const n = Math.min(k.left, take[k.id] || 0); return n ? Object.assign({}, k, { left: r(k.left - n), used: r(k.used + n) }) : k; });
+  }
+  tick() {
+    const t = this.state.ticks + 1, u = { ticks: t };
+    let stock = this.state.stock;
+    // Sample tables: one plate every 10 seconds.
+    if (t % 10 === 0) stock = this.eat(stock, [{ pork: .15 }, { beef: .15 }, { lettuce: .1 }, { chicken: .15 }][(t / 10) % 4]);
+    // Rounds sent from the diner app in this browser tab.
+    let sent = [];
+    try { sent = JSON.parse(sessionStorage.getItem('roundr.orders') || '[]'); } catch (e) {}
+    while (this.seen < sent.length) {
+      const q = sent[this.seen++], take = {};
+      let plates = 0, kg = 0;
+      [['pork', .15], ['beef', .15], ['pork', .15], ['beef', .15], ['lettuce', .1], ['pancake', .12]].forEach((m, i) => {
+        const n = +q[i] || 0; plates += n; kg += n * m[1]; take[m[0]] = (take[m[0]] || 0) + n * m[1];
+      });
+      stock = this.eat(stock, take);
+      u.order = { plates, kg: Math.round(kg * 100) / 100 };
+    }
+    if (stock !== this.state.stock) u.stock = stock;
+    this.setState(u);
+  }
+  go(to) {
+    if (to === this.state.tab) return;
+    if (this.tm) { clearTimeout(this.tm); this.finish(); }
+    const act = this.state.active, oth = act === 'a' ? 'b' : 'a';
+    const u = { active: oth, tab: to };
+    u[oth] = { s: to, cls: 'layer t-blur-in' };
+    u[act] = Object.assign({}, this.state[act], { cls: 'layer t-blur-out' });
+    this.old = act;
+    this.setState(u);
+    this.tm = setTimeout(() => this.finish(), 600);
+  }
+  finish() {
+    this.tm = null;
+    const o = this.old; if (!o) return;
+    const u = {}; u[o] = { s: null, cls: 'layer' };
+    this.old = null; this.setState(u);
+  }
+  renderVals() {
+    const T = ['Floor', 'Kitchen', 'Inventory', 'Analytics'], S = this.state, at = T.indexOf(S.tab);
+    const mk = (sl) => { const o = { cls: sl.cls, display: sl.s ? 'block' : 'none' }; T.forEach((n) => { o[n] = sl.s === n; }); return o; };
+    const v = { slots: [mk(S.a), mk(S.b)], ticks: S.ticks, seats: S.seats, seat: this.seat, stock: S.stock, setStock: this.setStock, order: S.order, tabX: (at * 84.5) + 'px' };
+    T.forEach((n, i) => { v['t' + i] = () => this.go(n); v['c' + i] = i === at ? '#0E0E10' : '#fff'; v['on' + i] = i === at ? 'page' : 'false'; });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

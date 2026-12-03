@@ -29,7 +29,7 @@ body{margin:0}
 
   <div style="position: absolute; left: 0; right: 0; top: 350px; text-align: center">
     <h1 class="d" style="font-size: 72px"><span class="w"><span style="--i: 5">BUSOG.</span></span></h1>
-    <div class="n up" style="--i: 8; font-size: 22px; margin-top: 12px">₱598.50</div>
+    <div class="n up" style="--i: 8; font-size: 22px; margin-top: 12px">{{amount}}</div>
   </div>
 
   <div style="position: absolute; left: 20px; right: 20px; top: 520px; display: flex; gap: 10px">
@@ -49,7 +49,7 @@ body{margin:0}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null},"amount":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const nav = this.props.onNav;
@@ -57,7 +57,7 @@ class Component extends DCLogic {
     const bits = [];
     for (let i = 0; i < 16; i++) bits.push({ x: (i * 61 % 380) + 'px', w: (8 + (i * 7) % 14) + 'px', c: C[i % C.length], d: (3 + (i % 5) * .6) + 's', dl: (-(i * .41) % 4).toFixed(2) + 's' });
     const streak = [0, 1, 2, 3, 4].map((i) => ({ id: 'st' + i, c: i < 3 ? '#0E0E10' : 'rgba(14,14,16,.22)' }));
-    return { bits, streak, home: () => nav && nav('Home', 'blur') };
+    return { bits, streak, amount: this.props.amount || '₱598.50', home: () => nav && nav('Home', 'blur') };
   }
 }
 </script>

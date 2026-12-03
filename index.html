@@ -17,16 +17,13 @@
   iframe.on{visibility:visible}
   nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;padding:8px 8px 12px}
   .row{display:flex;gap:6px}
-  [hidden]{display:none!important}
   nav a,nav button{font:600 14px system-ui,sans-serif;color:#0E0E10;background:#fff;border:0;border-radius:999px;padding:0 14px;height:40px;display:flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap}
   .seg{gap:0;background:#E2E2E8;border-radius:999px;padding:3px}
   .seg button{background:transparent;padding:0 18px}
   .seg button[aria-pressed=true]{background:#FF4A1C}
-  .tabs button[aria-pressed=true]{background:#0E0E10;color:#fff}
   @media (max-width:600px){
     nav{gap:6px;padding:6px 6px 10px}
     nav a,nav button,.seg button{font-size:13px;padding:0 11px}
-    .tabs{order:1;width:100%;justify-content:center}
   }
   nav :focus-visible{outline:2px solid #0E0E10;outline-offset:2px}
 </style>
@@ -41,11 +38,6 @@
     <button type="button" data-side="diner">Diner</button>
     <button type="button" data-side="resto">Restaurant</button>
   </div>
-  <div class="row tabs" id="tabs" role="group" aria-label="Restaurant screens">
-    <button type="button" data-tab="Floor">Floor</button>
-    <button type="button" data-tab="Kitchen">Kitchen</button>
-    <button type="button" data-tab="Analytics">Analytics</button>
-  </div>
   <div class="row">
     <button type="button" id="restart">Restart</button>
     <a href="./screens.html">Screens</a>
@@ -53,15 +45,19 @@
 </nav>
 <script>
   const $ = (id) => document.getElementById(id);
-  const RESTO = ['Floor', 'Kitchen', 'Analytics'];
+  const RESTO = ['Floor', 'Kitchen', 'Inventory', 'Analytics'];
   const frames = { diner: $('diner'), resto: $('resto') };
   const shown = { diner: null, resto: null }; // the screen loaded on each side
   let side;
 
-  // replace() keeps the browser's Back button from stepping through tabs.
+  // Diner orders reach the restaurant through this list. Each visit starts empty.
+  const clearOrders = () => { try { sessionStorage.removeItem('roundr.orders'); } catch (e) {} };
+  clearOrders();
+
+  // replace() keeps the browser's Back button from stepping through reloads.
   function load(which, name) {
     shown[which] = name;
-    frames[which].contentWindow.location.replace(new URL('./' + name + '.dc.html', location.href));
+    frames[which].contentWindow.location.replace(new URL(RESTO.includes(name) ? './Restaurant.dc.html?start=' + name : './' + name + '.dc.html', location.href));
   }
   // Both sides stay loaded, so each keeps its place when you switch.
   function show(which, name) {
@@ -69,8 +65,6 @@
     if (shown[which] !== name) load(which, name);
     for (const k in frames) frames[k].classList.toggle('on', k === which);
     document.querySelectorAll('[data-side]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.side === which));
-    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name));
-    $('tabs').hidden = which !== 'resto';
     history.replaceState(null, '', name === 'Prototype' ? location.pathname : '?screen=' + name);
     fit();
   }
@@ -87,8 +81,7 @@
 
   document.querySelectorAll('[data-side]').forEach((b) => b.onclick = () =>
     show(b.dataset.side, b.dataset.side === 'resto' ? shown.resto || 'Floor' : 'Prototype'));
-  document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => show('resto', b.dataset.tab));
-  $('restart').onclick = () => load(side, shown[side]);
+  $('restart').onclick = () => { if (side === 'resto') clearOrders(); load(side, shown[side]); };
   addEventListener('resize', fit);
 
   // index.html?screen=Home opens one screen; otherwise the full prototype.
