@@ -6,7 +6,7 @@ Live site: add your GitHub Pages link here
 
 ## What is in this folder
 
-- `index.html` opens the clickable prototype.
+- `index.html` opens the clickable prototype. Use the bar at the bottom to switch between the diner and restaurant sides.
 - `screens.html` shows every screen, including the restaurant side.
 - `*.dc.html` are the screens, exported from Claude Design.
 - `r3.css` holds the colors, layout and animations.

@@ -4,41 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roundr — MVP prototype</title>
+<link rel="icon" href="data:,">
 <meta name="description" content="Clickable MVP prototype of the Roundr mobile app.">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{background:#F4F4F6;color:#0E0E10;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;height:100dvh;overflow:hidden}
+  body{background:#F4F4F6;color:#0E0E10;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;overflow:hidden}
   #stage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
-  #box{position:relative;overflow:hidden;background:#0E0E10}
-  .framed #box{border-radius:44px;box-shadow:0 0 0 10px #0E0E10,0 30px 60px -20px rgba(14,14,16,.4)}
-  iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform-origin:0 0}
-  nav{display:flex;gap:8px;padding:10px 0 14px}
-  nav a,nav button{font:600 14px system-ui,sans-serif;color:#0E0E10;background:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:40px;text-decoration:none;cursor:pointer}
+  #box{position:relative;overflow:hidden}
+  .framed #box{background:#0E0E10;border-radius:44px;box-shadow:0 0 0 10px #0E0E10,0 30px 60px -20px rgba(14,14,16,.4)}
+  iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform-origin:0 0;visibility:hidden}
+  iframe.on{visibility:visible}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;padding:8px 8px 12px}
+  .row{display:flex;gap:6px}
+  [hidden]{display:none!important}
+  nav a,nav button{font:600 14px system-ui,sans-serif;color:#0E0E10;background:#fff;border:0;border-radius:999px;padding:0 14px;height:40px;display:flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .seg{gap:0;background:#E2E2E8;border-radius:999px;padding:3px}
+  .seg button{background:transparent;padding:0 18px}
+  .seg button[aria-pressed=true]{background:#FF4A1C}
+  .tabs button[aria-pressed=true]{background:#0E0E10;color:#fff}
+  @media (max-width:600px){
+    nav{gap:6px;padding:6px 6px 10px}
+    nav a,nav button,.seg button{font-size:13px;padding:0 11px}
+    .tabs{order:1;width:100%;justify-content:center}
+  }
+  nav :focus-visible{outline:2px solid #0E0E10;outline-offset:2px}
 </style>
 </head>
 <body>
-<main id="stage"><div id="box"><iframe id="app" title="Roundr app prototype"></iframe></div></main>
-<nav><button type="button" id="restart">Restart</button><a href="./screens.html">All screens</a></nav>
+<main id="stage"><div id="box">
+  <iframe id="diner" title="Roundr diner app"></iframe>
+  <iframe id="resto" title="Roundr restaurant app"></iframe>
+</div></main>
+<nav aria-label="Prototype controls">
+  <div class="row seg" role="group" aria-label="Choose a side">
+    <button type="button" data-side="diner">Diner</button>
+    <button type="button" data-side="resto">Restaurant</button>
+  </div>
+  <div class="row tabs" id="tabs" role="group" aria-label="Restaurant screens">
+    <button type="button" data-tab="Floor">Floor</button>
+    <button type="button" data-tab="Kitchen">Kitchen</button>
+    <button type="button" data-tab="Analytics">Analytics</button>
+  </div>
+  <div class="row">
+    <button type="button" id="restart">Restart</button>
+    <a href="./screens.html">Screens</a>
+  </div>
+</nav>
 <script>
+  const $ = (id) => document.getElementById(id);
+  const RESTO = ['Floor', 'Kitchen', 'Analytics'];
+  const frames = { diner: $('diner'), resto: $('resto') };
+  const shown = { diner: null, resto: null }; // the screen loaded on each side
+  let side;
+
+  // replace() keeps the browser's Back button from stepping through tabs.
+  function load(which, name) {
+    shown[which] = name;
+    frames[which].contentWindow.location.replace(new URL('./' + name + '.dc.html', location.href));
+  }
+  // Both sides stay loaded, so each keeps its place when you switch.
+  function show(which, name) {
+    side = which;
+    if (shown[which] !== name) load(which, name);
+    for (const k in frames) frames[k].classList.toggle('on', k === which);
+    document.querySelectorAll('[data-side]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.side === which));
+    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === name));
+    $('tabs').hidden = which !== 'resto';
+    history.replaceState(null, '', name === 'Prototype' ? location.pathname : '?screen=' + name);
+    fit();
+  }
   // Scale the 390x844 design to fit any window. Phones get no frame.
-  const stage = document.getElementById('stage'), box = document.getElementById('box'), app = document.getElementById('app');
-  // index.html?screen=Home opens one screen; otherwise the full prototype.
-  const pick = new URLSearchParams(location.search).get('screen') || '';
-  const page = './' + (/^[A-Za-z]+$/.test(pick) ? pick : 'Prototype') + '.dc.html';
-  app.src = page;
   function fit() {
     const framed = innerWidth > 500;
     document.body.classList.toggle('framed', framed);
-    const pad = framed ? 48 : 0;
+    const pad = framed ? 48 : 0, stage = $('stage');
     const k = Math.min((stage.clientWidth - pad) / 390, (stage.clientHeight - pad) / 844, 1.15);
-    box.style.width = 390 * k + 'px';
-    box.style.height = 844 * k + 'px';
-    app.style.transform = 'scale(' + k + ')';
+    $('box').style.width = 390 * k + 'px';
+    $('box').style.height = 844 * k + 'px';
+    for (const f in frames) frames[f].style.transform = 'scale(' + k + ')';
   }
+
+  document.querySelectorAll('[data-side]').forEach((b) => b.onclick = () =>
+    show(b.dataset.side, b.dataset.side === 'resto' ? shown.resto || 'Floor' : 'Prototype'));
+  document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => show('resto', b.dataset.tab));
+  $('restart').onclick = () => load(side, shown[side]);
   addEventListener('resize', fit);
-  fit();
-  document.getElementById('restart').onclick = () => { app.src = page; };
+
+  // index.html?screen=Home opens one screen; otherwise the full prototype.
+  const pick = new URLSearchParams(location.search).get('screen') || '';
+  const first = /^[A-Za-z]+$/.test(pick) ? pick : 'Prototype';
+  show(RESTO.includes(first) ? 'resto' : 'diner', first);
 </script>
 </body>
 </html>
